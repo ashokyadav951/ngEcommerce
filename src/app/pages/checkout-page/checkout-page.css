@@ -1,0 +1,203 @@
+/* Checkout Page Styles */
+
+.vx-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.vx-step {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.vx-step-circle {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748B;
+  background: #12151D;
+  border: 1px solid #293244;
+}
+
+.vx-step-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.vx-step.is-done .vx-step-circle {
+  color: #FFFFFF;
+  background: #22C55E;
+  border-color: #22C55E;
+}
+
+.vx-step.is-done .vx-step-label {
+  color: #CBD5E1;
+}
+
+.vx-step.is-active .vx-step-circle {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #8B5CF6, #06B6D4);
+  border-color: transparent;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2);
+}
+
+.vx-step.is-active .vx-step-label {
+  color: #F8FAFC;
+}
+
+.vx-step-line {
+  flex: 1 1 auto;
+  height: 2px;
+  background: #293244;
+  min-width: 14px;
+}
+
+.vx-step-line.is-done {
+  background: #22C55E;
+}
+
+/* Checkout Section Cards */
+.vx-checkout-card {
+  padding: 1.5rem;
+  background: #171B25;
+  border: 1px solid #293244;
+  border-radius: 1.25rem;
+}
+
+.vx-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(41, 50, 68, 0.85);
+}
+
+.vx-step-num {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #C4B5FD;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(139, 92, 246, 0.34);
+}
+
+/* Radio Option Cards */
+.vx-option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  background: #12151D;
+  border: 1px solid #293244;
+  border-radius: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.vx-option-card:hover {
+  border-color: rgba(139, 92, 246, 0.45);
+}
+
+.vx-option-card.is-selected {
+  background: rgba(139, 92, 246, 0.08);
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.22);
+}
+
+/* Payment Method Tabs */
+.vx-pay-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 100%;
+  min-height: 4.65rem;
+  padding: 0.85rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #94A3B8;
+  background: #12151D;
+  border: 1px solid #293244;
+  border-radius: 0.8rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vx-pay-tab i {
+  font-size: 1.2rem;
+}
+
+.vx-pay-tab.is-selected,
+.vx-pay-tab:hover {
+  color: #FFFFFF;
+  background: rgba(139, 92, 246, 0.14);
+  border-color: #8B5CF6;
+}
+
+.vx-inner-panel {
+  background: #12151D;
+  border: 1px solid #293244;
+}
+
+.vx-card-end-icon {
+  position: absolute;
+  right: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8B5CF6;
+  font-size: 1.15rem;
+}
+
+/* Summary Sticky Card */
+.vx-summary-card {
+  position: sticky;
+  top: 6.2rem;
+  background: #171B25;
+  border: 1px solid #293244;
+  border-radius: 1.25rem;
+}
+
+.vx-sum-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.vx-sum-item img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.75rem;
+  object-fit: cover;
+  border: 1px solid #293244;
+  background: #12151D;
+  flex-shrink: 0;
+}
+
+@media (max-width: 575.98px) {
+  .vx-step-label {
+    display: none;
+  }
+
+  .vx-checkout-card {
+    padding: 1.15rem;
+  }
+}

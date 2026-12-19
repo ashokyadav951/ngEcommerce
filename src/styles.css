@@ -1,1 +1,794 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   VELORIX — Premium Dark Theme E-Commerce Design System
+   Bootstrap 5.3 + Bootstrap Icons Override & Custom Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --vx-bg-main: #0B0D12;
+  --vx-bg-secondary: #12151D;
+  --vx-bg-card: #171B25;
+  --vx-bg-elevated: #1E2430;
+  --vx-bg-glass: rgba(18, 21, 29, 0.78);
+
+  /* Brand Accents */
+  --vx-accent-primary: #8B5CF6;
+  --vx-accent-primary-hover: #7C3AED;
+  --vx-accent-secondary: #06B6D4;
+  --vx-accent-gradient: linear-gradient(135deg, #8B5CF6 0%, #6366F1 50%, #06B6D4 100%);
+  --vx-accent-soft: rgba(139, 92, 246, 0.14);
+  --vx-cyan-soft: rgba(6, 182, 212, 0.14);
+
+  /* Typography */
+  --vx-text-primary: #F8FAFC;
+  --vx-text-secondary: #94A3B8;
+  --vx-text-muted: #64748B;
+  --vx-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --vx-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Borders & Semantic */
+  --vx-border: #293244;
+  --vx-border-subtle: rgba(148, 163, 184, 0.12);
+  --vx-border-hover: rgba(139, 92, 246, 0.48);
+  --vx-success: #22C55E;
+  --vx-success-soft: rgba(34, 197, 94, 0.14);
+  --vx-danger: #EF4444;
+  --vx-danger-soft: rgba(239, 68, 68, 0.14);
+  --vx-warning: #F59E0B;
+  --vx-warning-soft: rgba(245, 158, 11, 0.14);
+
+  /* Radii & Shadows */
+  --vx-radius-sm: 0.625rem;
+  --vx-radius: 0.875rem;
+  --vx-radius-lg: 1.25rem;
+  --vx-radius-xl: 1.5rem;
+  --vx-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --vx-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --vx-shadow-glow: 0 12px 36px rgba(139, 92, 246, 0.22);
+
+  /* Bootstrap 5 Variable Bridge */
+  --bs-body-bg: var(--vx-bg-main);
+  --bs-body-color: var(--vx-text-primary);
+  --bs-body-font-family: var(--vx-font-sans);
+  --bs-border-color: var(--vx-border);
+  --bs-secondary-color: var(--vx-text-secondary);
+  --bs-tertiary-bg: var(--vx-bg-secondary);
+  --bs-emphasis-color: var(--vx-text-primary);
+  --bs-primary: #8B5CF6;
+  --bs-primary-rgb: 139, 92, 246;
+  --bs-link-color: #A78BFA;
+  --bs-link-hover-color: #06B6D4;
+}
+
+/* Base & Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--vx-bg-main);
+}
+
+body {
+  margin: 0;
+  background-color: var(--vx-bg-main);
+  color: var(--vx-text-primary);
+  font-family: var(--vx-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-display {
+  font-family: var(--vx-font-display);
+  letter-spacing: -0.02em;
+  color: var(--vx-text-primary);
+}
+
+a {
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vx-bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #273042;
+  border-radius: 999px;
+  border: 2px solid var(--vx-bg-main);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3B475F;
+}
+
+/* Typography Helpers */
+.vx-text-secondary {
+  color: var(--vx-text-secondary) !important;
+}
+
+.vx-text-muted {
+  color: var(--vx-text-muted) !important;
+}
+
+.vx-text-accent {
+  color: #A78BFA !important;
+}
+
+.vx-text-cyan {
+  color: #22D3EE !important;
+}
+
+.vx-gradient-text {
+  background: var(--vx-accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vx-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #A78BFA;
+  margin-bottom: 0.5rem;
+}
+
+.vx-section-title {
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.vx-section-subtitle {
+  color: var(--vx-text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Surface & Card System */
+.vx-surface {
+  background: var(--vx-bg-card);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-lg);
+}
+
+.vx-surface-soft {
+  background: var(--vx-bg-secondary);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-lg);
+}
+
+.vx-surface-elevated {
+  background: var(--vx-bg-elevated);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius);
+}
+
+.vx-glass {
+  background: var(--vx-bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+/* Buttons */
+.btn-vx-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.4rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: var(--vx-radius-sm);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-vx-primary:hover,
+.btn-vx-primary:focus-visible {
+  color: #FFFFFF;
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(139, 92, 246, 0.38);
+}
+
+.btn-vx-primary:active {
+  transform: translateY(0);
+}
+
+.btn-vx-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.4rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--vx-text-primary);
+  background: var(--vx-bg-elevated);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-sm);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.btn-vx-secondary:hover,
+.btn-vx-secondary:focus-visible {
+  color: #FFFFFF;
+  background: #252C3B;
+  border-color: rgba(139, 92, 246, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-vx-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--vx-text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--vx-radius-sm);
+  transition: all 0.2s ease;
+}
+
+.btn-vx-ghost:hover {
+  color: var(--vx-text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--vx-border);
+}
+
+.btn-vx-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--vx-text-secondary);
+  background: var(--vx-bg-elevated);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-sm);
+  transition: all 0.2s ease;
+}
+
+.btn-vx-icon:hover {
+  color: var(--vx-text-primary);
+  border-color: var(--vx-border-hover);
+  background: rgba(139, 92, 246, 0.12);
+}
+
+.btn-vx-cart {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1rem;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--vx-text-primary);
+  background: var(--vx-bg-elevated);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-sm);
+  transition: all 0.22s ease;
+}
+
+.btn-vx-cart:hover {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+  border-color: rgba(167, 139, 250, 0.45);
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.28);
+}
+
+/* Badges */
+.vx-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.68rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.vx-badge-violet {
+  color: #C4B5FD;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(139, 92, 246, 0.32);
+}
+
+.vx-badge-cyan {
+  color: #67E8F9;
+  background: rgba(6, 182, 212, 0.14);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.vx-badge-success {
+  color: #4ADE80;
+  background: var(--vx-success-soft);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+}
+
+.vx-badge-warning {
+  color: #FBBF24;
+  background: var(--vx-warning-soft);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.vx-badge-danger {
+  color: #F87171;
+  background: var(--vx-danger-soft);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.vx-badge-dark {
+  color: var(--vx-text-primary);
+  background: rgba(11, 13, 18, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Reusable Premium Product Card */
+.vx-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--vx-bg-card);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-lg);
+  overflow: hidden;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.vx-product-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: var(--vx-shadow), 0 0 0 1px rgba(139, 92, 246, 0.12);
+}
+
+.vx-product-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at 30% 25%, #232A3B 0%, #131722 70%, #0E1119 100%);
+  overflow: hidden;
+}
+
+.vx-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vx-product-card:hover .vx-product-media img {
+  transform: scale(1.06);
+}
+
+.vx-product-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 13, 18, 0.45) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.vx-product-badges {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* High-contrast frosted dark pills so overlay badges remain crisp over bright photos */
+.vx-product-badges .vx-badge {
+  background: rgba(11, 13, 18, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.vx-product-badges .vx-badge-danger {
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.65);
+}
+
+.vx-product-badges .vx-badge-success {
+  color: #86EFAC;
+  border-color: rgba(34, 197, 94, 0.6);
+}
+
+.vx-product-badges .vx-badge-warning {
+  color: #FCD34D;
+  border-color: rgba(245, 158, 11, 0.65);
+}
+
+.vx-product-badges .vx-badge-violet {
+  color: #DDD6FE;
+  border-color: rgba(139, 92, 246, 0.65);
+}
+
+.vx-product-badges .vx-badge-cyan {
+  color: #A5F3FC;
+  border-color: rgba(6, 182, 212, 0.65);
+}
+
+.vx-wishlist-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  width: 2.15rem;
+  height: 2.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vx-text-primary);
+  background: rgba(11, 13, 18, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.vx-wishlist-btn:hover,
+.vx-wishlist-btn.is-active {
+  color: #FFFFFF;
+  background: rgba(239, 68, 68, 0.9);
+  border-color: rgba(239, 68, 68, 0.9);
+  transform: scale(1.08);
+}
+
+.vx-product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 1.05rem;
+}
+
+.vx-product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vx-text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.vx-product-title {
+  font-family: var(--vx-font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--vx-text-primary);
+  margin-bottom: 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.vx-product-title a {
+  color: inherit;
+}
+
+.vx-product-title a:hover {
+  color: #C4B5FD;
+}
+
+.vx-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: #F59E0B;
+}
+
+.vx-rating-count {
+  color: var(--vx-text-secondary);
+  font-size: 0.78rem;
+  margin-left: 0.2rem;
+}
+
+.vx-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.vx-price-current {
+  font-family: var(--vx-font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--vx-text-primary);
+}
+
+.vx-price-original {
+  font-size: 0.86rem;
+  color: var(--vx-text-muted);
+  text-decoration: line-through;
+}
+
+/* Dark Form Controls */
+.vx-input,
+.form-control.vx-input,
+.form-select.vx-input {
+  background-color: var(--vx-bg-secondary);
+  border: 1px solid var(--vx-border);
+  color: var(--vx-text-primary);
+  border-radius: var(--vx-radius-sm);
+  padding: 0.68rem 0.95rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-select.vx-input {
+  padding-top: 0.62rem;
+  padding-bottom: 0.62rem;
+  padding-right: 2.5rem;
+  background-position: right 0.85rem center;
+  background-repeat: no-repeat;
+  background-size: 16px 12px;
+  height: 2.77rem;
+  min-height: 2.77rem;
+  max-height: 2.77rem;
+  line-height: 1.45;
+  white-space: nowrap;
+  overflow: hidden;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.form-select.vx-input::picker-icon {
+  display: none !important;
+  content: "" !important;
+}
+
+/* Match product-list toolbar select height to search bar */
+.vx-sort-select.form-select.vx-input {
+  height: 2.55rem;
+  min-height: 2.55rem;
+  max-height: 2.55rem;
+}
+
+.vx-input::placeholder,
+.form-control.vx-input::placeholder {
+  color: var(--vx-text-muted);
+}
+
+.vx-input:focus,
+.form-control.vx-input:focus,
+.form-select.vx-input:focus {
+  background-color: #141925;
+  border-color: var(--vx-accent-primary);
+  color: var(--vx-text-primary);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+.vx-label {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #CBD5E1;
+  margin-bottom: 0.4rem;
+}
+
+.form-check-input {
+  background-color: var(--vx-bg-secondary);
+  border-color: var(--vx-border);
+  cursor: pointer;
+}
+
+.form-check-input:checked {
+  background-color: var(--vx-accent-primary);
+  border-color: var(--vx-accent-primary);
+}
+
+.form-check-input:focus {
+  border-color: var(--vx-accent-primary);
+  box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.22);
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--vx-bg-elevated);
+  height: 0.35rem;
+  border-radius: 999px;
+}
+
+.form-range::-webkit-slider-thumb {
+  background: var(--vx-accent-primary);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+.form-range::-moz-range-track {
+  background: var(--vx-bg-elevated);
+  height: 0.35rem;
+  border-radius: 999px;
+}
+
+.form-range::-moz-range-thumb {
+  background: var(--vx-accent-primary);
+  border: 0;
+}
+
+/* Breadcrumbs */
+.vx-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  font-size: 0.84rem;
+  color: var(--vx-text-secondary);
+}
+
+.vx-breadcrumb a {
+  color: var(--vx-text-secondary);
+}
+
+.vx-breadcrumb a:hover {
+  color: var(--vx-text-primary);
+}
+
+.vx-breadcrumb .active {
+  color: var(--vx-text-primary);
+  font-weight: 500;
+}
+
+.vx-breadcrumb-sep {
+  color: var(--vx-text-muted);
+  font-size: 0.72rem;
+}
+
+/* Pagination */
+.vx-pagination .page-link {
+  min-width: 2.4rem;
+  height: 2.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vx-bg-card);
+  border: 1px solid var(--vx-border);
+  color: var(--vx-text-secondary);
+  border-radius: var(--vx-radius-sm) !important;
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin: 0 0.2rem;
+  transition: all 0.2s ease;
+}
+
+.vx-pagination .page-link:hover {
+  background: var(--vx-bg-elevated);
+  border-color: var(--vx-border-hover);
+  color: var(--vx-text-primary);
+}
+
+.vx-pagination .page-item.active .page-link {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+  border-color: rgba(167, 139, 250, 0.5);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.3);
+}
+
+.vx-pagination .page-item.disabled .page-link {
+  opacity: 0.45;
+  background: var(--vx-bg-secondary);
+}
+
+/* Dropdown Dark Polish */
+.dropdown-menu.vx-dropdown {
+  background: #141824;
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius);
+  padding: 0.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.dropdown-menu.vx-dropdown .dropdown-item {
+  color: #CBD5E1;
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: all 0.18s ease;
+}
+
+.dropdown-menu.vx-dropdown .dropdown-item:hover {
+  color: #FFFFFF;
+  background: rgba(139, 92, 246, 0.16);
+}
+
+/* Empty State */
+.vx-empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(180deg, rgba(23, 27, 37, 0.72) 0%, rgba(18, 21, 29, 0.9) 100%);
+  border: 1px dashed var(--vx-border);
+  border-radius: var(--vx-radius-lg);
+}
+
+.vx-empty-icon {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  color: #A78BFA;
+  background: var(--vx-accent-soft);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 1rem;
+}
+
+/* Divider */
+.vx-divider {
+  border: 0;
+  height: 1px;
+  background: var(--vx-border);
+  opacity: 1;
+  margin: 1.25rem 0;
+}
+
+/* Page Spacing Utility */
+.vx-page {
+  padding-top: 2.25rem;
+  padding-bottom: 4.5rem;
+}
+
+.vx-page-header {
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--vx-border);
+}
+
+/* Bootstrap Offcanvas Dark */
+.offcanvas.vx-offcanvas {
+  background-color: var(--vx-bg-secondary);
+  border-color: var(--vx-border);
+  color: var(--vx-text-primary);
+}

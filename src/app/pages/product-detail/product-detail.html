@@ -1,0 +1,284 @@
+<section class="vx-page">
+  <div class="container">
+    <!-- A. ORDER HEADER -->
+    <div class="vx-page-header">
+      <nav aria-label="Breadcrumb">
+        <ol class="vx-breadcrumb">
+          <li><a href="/home">Home</a></li>
+          <li class="vx-breadcrumb-sep"><i class="bi bi-chevron-right"></i></li>
+          <li><a href="/my-orders">My Orders</a></li>
+          <li class="vx-breadcrumb-sep"><i class="bi bi-chevron-right"></i></li>
+          <li class="active" aria-current="page">#VLX-2026-8492</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+        <div>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+            <h1 class="h2 fw-bold mb-0">Order #VLX-2026-8492</h1>
+            <span class="vx-badge vx-badge-cyan px-3 py-2">
+              <i class="bi bi-truck"></i> Out for Delivery
+            </span>
+          </div>
+          <p class="vx-text-secondary mb-0">
+            Placed on <strong class="text-white">December 18, 2026 at 2:14 PM</strong> &middot; Expected today by <strong class="vx-text-cyan">8:00 PM</strong>
+          </p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a href="/my-orders" class="btn-vx-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Orders
+          </a>
+          <button type="button" class="btn-vx-primary">
+            <i class="bi bi-download"></i> Download Invoice
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- B. ORDER TRACKING TIMELINE -->
+    <div class="vx-detail-card p-4 mb-4">
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-4">
+        <div>
+          <h2 class="h5 fw-bold mb-1">Live Shipment Tracking</h2>
+          <p class="small vx-text-secondary mb-0">
+            Carrier: <strong class="text-white">FedEx Priority Air</strong> &middot; Tracking #: <span class="vx-text-cyan fw-semibold">FX-9841-2204-8812</span>
+          </p>
+        </div>
+        <span class="vx-badge vx-badge-violet align-self-start align-self-md-auto">
+          <i class="bi bi-broadcast"></i> Last updated 18 mins ago
+        </span>
+      </div>
+
+      <div class="vx-timeline">
+        <!-- 1. Completed -->
+        <div class="vx-tl-step is-done">
+          <div class="vx-tl-node"><i class="bi bi-check-lg"></i></div>
+          <div class="vx-tl-content">
+            <div class="vx-tl-title">Order Placed</div>
+            <div class="vx-tl-time">Dec 18 &middot; 2:14 PM</div>
+          </div>
+        </div>
+
+        <!-- 2. Completed -->
+        <div class="vx-tl-step is-done">
+          <div class="vx-tl-node"><i class="bi bi-check-lg"></i></div>
+          <div class="vx-tl-content">
+            <div class="vx-tl-title">Confirmed</div>
+            <div class="vx-tl-time">Dec 18 &middot; 2:28 PM</div>
+          </div>
+        </div>
+
+        <!-- 3. Completed -->
+        <div class="vx-tl-step is-done">
+          <div class="vx-tl-node"><i class="bi bi-check-lg"></i></div>
+          <div class="vx-tl-content">
+            <div class="vx-tl-title">Packed</div>
+            <div class="vx-tl-time">Dec 18 &middot; 6:45 PM</div>
+          </div>
+        </div>
+
+        <!-- 4. Completed -->
+        <div class="vx-tl-step is-done">
+          <div class="vx-tl-node"><i class="bi bi-check-lg"></i></div>
+          <div class="vx-tl-content">
+            <div class="vx-tl-title">Shipped</div>
+            <div class="vx-tl-time">Dec 19 &middot; 4:10 AM</div>
+          </div>
+        </div>
+
+        <!-- 5. Current -->
+        <div class="vx-tl-step is-current">
+          <div class="vx-tl-node"><i class="bi bi-truck"></i></div>
+          <div class="vx-tl-content">
+            <div class="vx-tl-title">Out for Delivery</div>
+            <div class="vx-tl-time vx-text-cyan">Dec 19 &middot; 9:32 AM</div>
+          </div>
+        </div>
+
+        <!-- 6. Pending -->
+        <div class="vx-tl-step">
+          <div class="vx-tl-node"><i class="bi bi-house-check"></i></div>
+          <div class="vx-tl-content">
+            <div class="vx-tl-title">Delivered</div>
+            <div class="vx-tl-time">Expected today</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- LEFT COLUMN: Ordered Products + Shipping/Payment -->
+      <div class="col-lg-8">
+        <!-- C. ORDERED PRODUCTS -->
+        <div class="vx-detail-card p-4 mb-4">
+          <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom border-secondary border-opacity-25">
+            <h2 class="h5 fw-bold mb-0">Ordered Products</h2>
+            <span class="vx-badge vx-badge-violet">3 Items</span>
+          </div>
+
+          <div class="d-flex flex-column gap-3">
+            <!-- Item 1 -->
+            <div class="vx-item-row">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=240&q=80" alt="Aura Studio Pro ANC Headphones">
+              <div class="flex-grow-1 min-w-0">
+                <div class="small vx-text-accent fw-semibold text-uppercase">Sony &middot; Electronics</div>
+                <h3 class="h6 fw-bold mb-1">Aura Studio Pro ANC Wireless Headphones</h3>
+                <div class="small vx-text-secondary d-flex flex-wrap gap-3">
+                  <span>Color: Obsidian Black</span>
+                  <span>SKU: SNY-ANC-901</span>
+                  <span>Qty: <strong class="text-white">1</strong></span>
+                </div>
+              </div>
+              <div class="text-md-end">
+                <div class="fw-bold text-white">$279.00</div>
+                <div class="small vx-text-muted text-decoration-line-through">$399.00</div>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="vx-item-row">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=240&q=80" alt="Obsidian Minimal Sapphire Chronograph">
+              <div class="flex-grow-1 min-w-0">
+                <div class="small vx-text-cyan fw-semibold text-uppercase">Nordgreen &middot; Watches</div>
+                <h3 class="h6 fw-bold mb-1">Obsidian Minimal Sapphire Chronograph</h3>
+                <div class="small vx-text-secondary d-flex flex-wrap gap-3">
+                  <span>Case: 40mm Matte</span>
+                  <span>SKU: NRG-CHR-404</span>
+                  <span>Qty: <strong class="text-white">1</strong></span>
+                </div>
+              </div>
+              <div class="text-md-end">
+                <div class="fw-bold text-white">$219.00</div>
+                <div class="small vx-text-muted text-decoration-line-through">$280.00</div>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="vx-item-row border-0 pb-0">
+              <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=240&q=80" alt="Nomad Weatherproof Transit Backpack">
+              <div class="flex-grow-1 min-w-0">
+                <div class="small vx-text-accent fw-semibold text-uppercase">Bellroy &middot; Accessories</div>
+                <h3 class="h6 fw-bold mb-1">Nomad Weatherproof Transit Backpack 24L</h3>
+                <div class="small vx-text-secondary d-flex flex-wrap gap-3">
+                  <span>Finish: Graphite</span>
+                  <span>SKU: BLR-TRN-024</span>
+                  <span>Qty: <strong class="text-white">1</strong></span>
+                </div>
+              </div>
+              <div class="text-md-end">
+                <div class="fw-bold text-white">$159.00</div>
+                <div class="small vx-text-muted text-decoration-line-through">$199.00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- D & E: SHIPPING + PAYMENT INFORMATION -->
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="vx-detail-card p-4 h-100">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="vx-info-icon"><i class="bi bi-geo-alt"></i></span>
+                <h2 class="h6 fw-bold mb-0">Shipping Information</h2>
+              </div>
+              <div class="fw-semibold text-white mb-1">Arjun Mehta</div>
+              <p class="small vx-text-secondary mb-3">
+                742 Evergreen Terrace, Suite 4B<br>
+                San Francisco, CA 94107<br>
+                United States
+              </p>
+              <div class="d-flex flex-column gap-2 small vx-text-secondary pt-2 border-top border-secondary border-opacity-25">
+                <div><i class="bi bi-telephone me-2 vx-text-cyan"></i>+1 (415) 555-0182</div>
+                <div><i class="bi bi-envelope me-2 vx-text-accent"></i>arjun.mehta&#64;example.com</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="vx-detail-card p-4 h-100">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="vx-info-icon vx-info-cyan"><i class="bi bi-credit-card"></i></span>
+                <h2 class="h6 fw-bold mb-0">Payment Information</h2>
+              </div>
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                  <div class="fw-semibold text-white">Visa ending in 4242</div>
+                  <div class="small vx-text-muted">Exp. 09/2029</div>
+                </div>
+                <span class="vx-badge vx-badge-success"><i class="bi bi-check-circle-fill"></i> Paid</span>
+              </div>
+              <div class="d-flex flex-column gap-2 small vx-text-secondary pt-2 border-top border-secondary border-opacity-25">
+                <div class="d-flex justify-content-between">
+                  <span>Transaction ID</span>
+                  <span class="text-white fw-medium">TXN-8842-VLX-9931</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>Billing Date</span>
+                  <span class="text-white">Dec 18, 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: F. PRICE SUMMARY & HELP -->
+      <aside class="col-lg-4">
+        <div class="vx-detail-card p-4 mb-4">
+          <h2 class="h5 fw-bold mb-3 pb-3 border-bottom border-secondary border-opacity-25">Price Summary</h2>
+
+          <div class="d-flex flex-column gap-2 small mb-3">
+            <div class="d-flex justify-content-between vx-text-secondary">
+              <span>Subtotal (3 items)</span>
+              <span class="text-white">$657.00</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span class="vx-text-secondary">Discount (VELORIX20)</span>
+              <span class="text-success fw-semibold">&minus;$131.40</span>
+            </div>
+            <div class="d-flex justify-content-between vx-text-secondary">
+              <span>Express Shipping</span>
+              <span class="text-white">$14.00</span>
+            </div>
+            <div class="d-flex justify-content-between vx-text-secondary">
+              <span>Estimated Tax (8%)</span>
+              <span class="text-white">$42.05</span>
+            </div>
+          </div>
+
+          <hr class="vx-divider">
+
+          <div class="d-flex align-items-baseline justify-content-between mb-4">
+            <span class="fw-bold text-white">Final Total</span>
+            <div class="text-end">
+              <div class="fs-4 fw-bold text-white">$581.65</div>
+              <div class="small text-success">You saved $131.40</div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-vx-secondary w-100 mb-2">
+            <i class="bi bi-file-earmark-arrow-down"></i> Download PDF Receipt
+          </button>
+          <a href="/product-list" class="btn-vx-ghost w-100">
+            <i class="bi bi-arrow-repeat"></i> Buy Items Again
+          </a>
+        </div>
+
+        <!-- Concierge Help Card -->
+        <div class="vx-help-card p-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <i class="bi bi-headset vx-text-cyan fs-5"></i>
+            <h3 class="h6 fw-bold mb-0">Need help with this order?</h3>
+          </div>
+          <p class="small vx-text-secondary mb-3">
+            Our 24/7 concierge team can assist with delivery instructions, exchanges, or warranty questions.
+          </p>
+          <button type="button" class="btn-vx-primary w-100">
+            <i class="bi bi-chat-dots"></i> Contact Support
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

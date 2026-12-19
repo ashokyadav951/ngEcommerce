@@ -1,0 +1,556 @@
+<section class="vx-page">
+  <div class="container">
+    <!-- Top Header & Breadcrumb -->
+    <div class="vx-page-header">
+      <nav aria-label="Breadcrumb">
+        <ol class="vx-breadcrumb">
+          <li><a href="/home">Home</a></li>
+          <li class="vx-breadcrumb-sep"><i class="bi bi-chevron-right"></i></li>
+          <li><a href="/product-list">Shop</a></li>
+          <li class="vx-breadcrumb-sep"><i class="bi bi-chevron-right"></i></li>
+          <li class="active" aria-current="page">All Products</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3">
+        <div>
+          <h1 class="h2 fw-bold mb-1">Explore Our Collection</h1>
+          <p class="vx-text-secondary mb-0">
+            Showing <strong class="text-white">1&ndash;9</strong> of <strong class="text-white">48</strong> curated products
+          </p>
+        </div>
+
+        <!-- Search, Sort, View Toggle & Mobile Filter Trigger -->
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <div class="position-relative vx-list-search">
+            <i class="bi bi-search vx-search-ico" aria-hidden="true"></i>
+            <input
+              type="search"
+              class="form-control vx-input vx-search-pad"
+              placeholder="Search products..."
+              aria-label="Search products"
+            >
+          </div>
+
+          <select class="form-select vx-input vx-sort-select" aria-label="Sort products">
+            <option selected>Sort: Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Highest Rated</option>
+            <option>Newest Arrivals</option>
+            <option>Biggest Discount</option>
+          </select>
+
+          <div class="vx-view-toggle d-none d-sm-inline-flex" role="group" aria-label="View mode">
+            <button type="button" class="vx-view-btn active" title="Grid View" aria-label="Grid View">
+              <i class="bi bi-grid-3x3-gap-fill"></i>
+            </button>
+            <button type="button" class="vx-view-btn" title="List View" aria-label="List View">
+              <i class="bi bi-list-ul"></i>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="btn-vx-secondary d-lg-none"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#vxFilterOffcanvas"
+            aria-controls="vxFilterOffcanvas"
+          >
+            <i class="bi bi-sliders"></i> Filters
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Desktop Sidebar Filters -->
+      <aside class="col-lg-3 d-none d-lg-block">
+        <div class="vx-filter-panel p-4">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 class="h6 fw-bold mb-0"><i class="bi bi-sliders me-2 vx-text-accent"></i>Filters</h2>
+            <button type="button" class="btn btn-link btn-sm p-0 vx-text-accent text-decoration-none">Clear all</button>
+          </div>
+
+          <!-- Categories -->
+          <div class="vx-filter-group">
+            <h3 class="vx-filter-title">Categories</h3>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="catElec" checked>
+              <label class="form-check-label" for="catElec">Electronics &amp; Audio</label>
+              <span class="vx-count">18</span>
+            </div>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="catWatch">
+              <label class="form-check-label" for="catWatch">Watches &amp; Wearables</label>
+              <span class="vx-count">9</span>
+            </div>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="catShoes">
+              <label class="form-check-label" for="catShoes">Footwear &amp; Sneakers</label>
+              <span class="vx-count">8</span>
+            </div>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="catFashion">
+              <label class="form-check-label" for="catFashion">Fashion &amp; Apparel</label>
+              <span class="vx-count">7</span>
+            </div>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="catHome">
+              <label class="form-check-label" for="catHome">Home &amp; Living</label>
+              <span class="vx-count">6</span>
+            </div>
+          </div>
+
+          <!-- Price Range -->
+          <div class="vx-filter-group">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h3 class="vx-filter-title mb-0">Price Range</h3>
+              <span class="small vx-text-cyan fw-semibold">$50 &ndash; $450</span>
+            </div>
+            <input type="range" class="form-range mb-2" min="0" max="600" value="450" aria-label="Max price">
+            <div class="row g-2">
+              <div class="col-6">
+                <input type="text" class="form-control vx-input py-1 px-2 small" value="$50" aria-label="Minimum price">
+              </div>
+              <div class="col-6">
+                <input type="text" class="form-control vx-input py-1 px-2 small" value="$450" aria-label="Maximum price">
+              </div>
+            </div>
+          </div>
+
+          <!-- Brands -->
+          <div class="vx-filter-group">
+            <h3 class="vx-filter-title">Brands</h3>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="brSony" checked>
+              <label class="form-check-label" for="brSony">Sony</label>
+              <span class="vx-count">12</span>
+            </div>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="brBose">
+              <label class="form-check-label" for="brBose">Bose</label>
+              <span class="vx-count">7</span>
+            </div>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="brNike">
+              <label class="form-check-label" for="brNike">Nike</label>
+              <span class="vx-count">9</span>
+            </div>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="brApple">
+              <label class="form-check-label" for="brApple">Apple</label>
+              <span class="vx-count">6</span>
+            </div>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="brBellroy">
+              <label class="form-check-label" for="brBellroy">Bellroy</label>
+              <span class="vx-count">5</span>
+            </div>
+          </div>
+
+          <!-- Rating Filters -->
+          <div class="vx-filter-group">
+            <h3 class="vx-filter-title">Customer Rating</h3>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="radio" name="ratingFilter" id="rt45" checked>
+              <label class="form-check-label text-warning small" for="rt45">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                <span class="vx-text-secondary ms-1">4.5 &amp; up</span>
+              </label>
+            </div>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="radio" name="ratingFilter" id="rt40">
+              <label class="form-check-label text-warning small" for="rt40">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                <span class="vx-text-secondary ms-1">4.0 &amp; up</span>
+              </label>
+            </div>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="radio" name="ratingFilter" id="rt30">
+              <label class="form-check-label text-warning small" for="rt30">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i><i class="bi bi-star"></i>
+                <span class="vx-text-secondary ms-1">3.0 &amp; up</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Availability -->
+          <div class="vx-filter-group">
+            <h3 class="vx-filter-title">Availability</h3>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="avStock" checked>
+              <label class="form-check-label" for="avStock">In Stock</label>
+            </div>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="avPre">
+              <label class="form-check-label" for="avPre">Pre-Order</label>
+            </div>
+          </div>
+
+          <!-- Discount -->
+          <div class="vx-filter-group border-0 pb-0 mb-3">
+            <h3 class="vx-filter-title">Discount</h3>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="dc10">
+              <label class="form-check-label" for="dc10">10% Off or more</label>
+            </div>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="dc20" checked>
+              <label class="form-check-label" for="dc20">20% Off or more</label>
+            </div>
+            <div class="form-check vx-check-row">
+              <input class="form-check-input" type="checkbox" id="dc35">
+              <label class="form-check-label" for="dc35">35% Off or more</label>
+            </div>
+          </div>
+
+          <button type="button" class="btn-vx-secondary w-100">
+            <i class="bi bi-x-circle"></i> Clear All Filters
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Products Column -->
+      <div class="col-lg-9">
+        <!-- Active Filter Chips -->
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+          <span class="small vx-text-muted me-1">Active Filters:</span>
+          <span class="vx-chip">Electronics &amp; Audio <button type="button" aria-label="Remove filter"><i class="bi bi-x"></i></button></span>
+          <span class="vx-chip">Sony <button type="button" aria-label="Remove filter"><i class="bi bi-x"></i></button></span>
+          <span class="vx-chip">In Stock <button type="button" aria-label="Remove filter"><i class="bi bi-x"></i></button></span>
+          <span class="vx-chip">20%+ Off <button type="button" aria-label="Remove filter"><i class="bi bi-x"></i></button></span>
+          <button type="button" class="btn btn-link btn-sm p-0 ms-1 vx-text-secondary text-decoration-none">Reset all</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="row g-4">
+          <!-- 1 -->
+          <div class="col-sm-6 col-xl-4">
+            <article class="vx-product-card">
+              <div class="vx-product-media">
+                <div class="vx-product-badges">
+                  <span class="vx-badge vx-badge-danger">-30%</span>
+                  <span class="vx-badge vx-badge-success">In Stock</span>
+                </div>
+                <button type="button" class="vx-wishlist-btn is-active" aria-label="Wishlist"><i class="bi bi-heart-fill"></i></button>
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80" alt="Aura Studio Pro ANC Headphones" loading="lazy">
+              </div>
+              <div class="vx-product-body">
+                <div class="vx-product-meta"><span>Electronics</span><span>Sony</span></div>
+                <h3 class="vx-product-title"><a href="/checkout">Aura Studio Pro ANC Wireless Headphones</a></h3>
+                <div class="vx-rating">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                  <span class="vx-rating-count">4.9 (2,418)</span>
+                </div>
+                <div class="vx-price-row">
+                  <span class="vx-price-current">$279.00</span>
+                  <span class="vx-price-original">$399.00</span>
+                </div>
+                <button type="button" class="btn-vx-cart"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- 2 -->
+          <div class="col-sm-6 col-xl-4">
+            <article class="vx-product-card">
+              <div class="vx-product-media">
+                <div class="vx-product-badges">
+                  <span class="vx-badge vx-badge-danger">-22%</span>
+                  <span class="vx-badge vx-badge-success">In Stock</span>
+                </div>
+                <button type="button" class="vx-wishlist-btn" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Obsidian Minimal Chronograph" loading="lazy">
+              </div>
+              <div class="vx-product-body">
+                <div class="vx-product-meta"><span>Watches</span><span>Nordgreen</span></div>
+                <h3 class="vx-product-title"><a href="/checkout">Obsidian Minimal Sapphire Chronograph</a></h3>
+                <div class="vx-rating">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  <span class="vx-rating-count">5.0 (842)</span>
+                </div>
+                <div class="vx-price-row">
+                  <span class="vx-price-current">$219.00</span>
+                  <span class="vx-price-original">$280.00</span>
+                </div>
+                <button type="button" class="btn-vx-cart"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- 3 -->
+          <div class="col-sm-6 col-xl-4">
+            <article class="vx-product-card">
+              <div class="vx-product-media">
+                <div class="vx-product-badges">
+                  <span class="vx-badge vx-badge-violet">-24%</span>
+                  <span class="vx-badge vx-badge-warning">Low Stock</span>
+                </div>
+                <button type="button" class="vx-wishlist-btn" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+                <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=700&q=80" alt="QuietComfort Ultra Earbuds" loading="lazy">
+              </div>
+              <div class="vx-product-body">
+                <div class="vx-product-meta"><span>Audio</span><span>Bose</span></div>
+                <h3 class="vx-product-title"><a href="/checkout">Pulse QuietComfort Ultra Earbuds Gen 2</a></h3>
+                <div class="vx-rating">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                  <span class="vx-rating-count">4.8 (1,920)</span>
+                </div>
+                <div class="vx-price-row">
+                  <span class="vx-price-current">$189.00</span>
+                  <span class="vx-price-original">$249.00</span>
+                </div>
+                <button type="button" class="btn-vx-cart"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- 4 -->
+          <div class="col-sm-6 col-xl-4">
+            <article class="vx-product-card">
+              <div class="vx-product-media">
+                <div class="vx-product-badges">
+                  <span class="vx-badge vx-badge-danger">-18%</span>
+                  <span class="vx-badge vx-badge-success">In Stock</span>
+                </div>
+                <button type="button" class="vx-wishlist-btn" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="AeroPulse Runner Sneakers" loading="lazy">
+              </div>
+              <div class="vx-product-body">
+                <div class="vx-product-meta"><span>Footwear</span><span>Nike</span></div>
+                <h3 class="vx-product-title"><a href="/checkout">AeroPulse Knit Runner Sneakers &mdash; Crimson</a></h3>
+                <div class="vx-rating">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                  <span class="vx-rating-count">4.8 (1,105)</span>
+                </div>
+                <div class="vx-price-row">
+                  <span class="vx-price-current">$148.00</span>
+                  <span class="vx-price-original">$180.00</span>
+                </div>
+                <button type="button" class="btn-vx-cart"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- 5 -->
+          <div class="col-sm-6 col-xl-4">
+            <article class="vx-product-card">
+              <div class="vx-product-media">
+                <div class="vx-product-badges">
+                  <span class="vx-badge vx-badge-danger">-20%</span>
+                  <span class="vx-badge vx-badge-success">In Stock</span>
+                </div>
+                <button type="button" class="vx-wishlist-btn" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+                <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=700&q=80" alt="Titanium Series X Smartwatch" loading="lazy">
+              </div>
+              <div class="vx-product-body">
+                <div class="vx-product-meta"><span>Wearables</span><span>Apple</span></div>
+                <h3 class="vx-product-title"><a href="/checkout">Titanium Series X GPS Smartwatch 45mm</a></h3>
+                <div class="vx-rating">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  <span class="vx-rating-count">4.9 (1,530)</span>
+                </div>
+                <div class="vx-price-row">
+                  <span class="vx-price-current">$399.00</span>
+                  <span class="vx-price-original">$499.00</span>
+                </div>
+                <button type="button" class="btn-vx-cart"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- 6 -->
+          <div class="col-sm-6 col-xl-4">
+            <article class="vx-product-card">
+              <div class="vx-product-media">
+                <div class="vx-product-badges">
+                  <span class="vx-badge vx-badge-cyan">New</span>
+                  <span class="vx-badge vx-badge-success">In Stock</span>
+                </div>
+                <button type="button" class="vx-wishlist-btn" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80" alt="Nomad Weatherproof Backpack" loading="lazy">
+              </div>
+              <div class="vx-product-body">
+                <div class="vx-product-meta"><span>Accessories</span><span>Bellroy</span></div>
+                <h3 class="vx-product-title"><a href="/checkout">Nomad Weatherproof Transit Backpack 24L</a></h3>
+                <div class="vx-rating">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  <span class="vx-rating-count">4.9 (730)</span>
+                </div>
+                <div class="vx-price-row">
+                  <span class="vx-price-current">$159.00</span>
+                  <span class="vx-price-original">$199.00</span>
+                </div>
+                <button type="button" class="btn-vx-cart"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- 7 -->
+          <div class="col-sm-6 col-xl-4">
+            <article class="vx-product-card">
+              <div class="vx-product-media">
+                <div class="vx-product-badges">
+                  <span class="vx-badge vx-badge-danger">-25%</span>
+                  <span class="vx-badge vx-badge-success">In Stock</span>
+                </div>
+                <button type="button" class="vx-wishlist-btn" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+                <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80" alt="Arc Studio LED Desk Lamp" loading="lazy">
+              </div>
+              <div class="vx-product-body">
+                <div class="vx-product-meta"><span>Home &amp; Living</span><span>Lumen</span></div>
+                <h3 class="vx-product-title"><a href="/checkout">Arc Studio Matte LED Ambient Desk Lamp</a></h3>
+                <div class="vx-rating">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                  <span class="vx-rating-count">4.7 (512)</span>
+                </div>
+                <div class="vx-price-row">
+                  <span class="vx-price-current">$124.00</span>
+                  <span class="vx-price-original">$165.00</span>
+                </div>
+                <button type="button" class="btn-vx-cart"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- 8 -->
+          <div class="col-sm-6 col-xl-4">
+            <article class="vx-product-card">
+              <div class="vx-product-media">
+                <div class="vx-product-badges">
+                  <span class="vx-badge vx-badge-violet">-17%</span>
+                  <span class="vx-badge vx-badge-success">In Stock</span>
+                </div>
+                <button type="button" class="vx-wishlist-btn" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80" alt="Noir Leather Moto Jacket" loading="lazy">
+              </div>
+              <div class="vx-product-body">
+                <div class="vx-product-meta"><span>Fashion</span><span>AllSaints</span></div>
+                <h3 class="vx-product-title"><a href="/checkout">Noir Full-Grain Leather Moto Jacket</a></h3>
+                <div class="vx-rating">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  <span class="vx-rating-count">4.9 (416)</span>
+                </div>
+                <div class="vx-price-row">
+                  <span class="vx-price-current">$329.00</span>
+                  <span class="vx-price-original">$395.00</span>
+                </div>
+                <button type="button" class="btn-vx-cart"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- 9 -->
+          <div class="col-sm-6 col-xl-4">
+            <article class="vx-product-card">
+              <div class="vx-product-media">
+                <div class="vx-product-badges">
+                  <span class="vx-badge vx-badge-danger">-18%</span>
+                  <span class="vx-badge vx-badge-cyan">Pre-Order</span>
+                </div>
+                <button type="button" class="vx-wishlist-btn" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=700&q=80" alt="Instant Studio Camera" loading="lazy">
+              </div>
+              <div class="vx-product-body">
+                <div class="vx-product-meta"><span>Electronics</span><span>Fujifilm</span></div>
+                <h3 class="vx-product-title"><a href="/checkout">Polaroid Studio Edition Instant Camera</a></h3>
+                <div class="vx-rating">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  <span class="vx-rating-count">4.9 (984)</span>
+                </div>
+                <div class="vx-price-row">
+                  <span class="vx-price-current">$245.00</span>
+                  <span class="vx-price-original">$299.00</span>
+                </div>
+                <button type="button" class="btn-vx-cart"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 mt-5" aria-label="Product list pagination">
+          <span class="small vx-text-secondary">Page 1 of 6 &middot; 48 total results</span>
+          <ul class="pagination vx-pagination mb-0">
+            <li class="page-item disabled"><a class="page-link" href="#prev" aria-label="Previous"><i class="bi bi-chevron-left"></i></a></li>
+            <li class="page-item active"><a class="page-link" href="#p1">1</a></li>
+            <li class="page-item"><a class="page-link" href="#p2">2</a></li>
+            <li class="page-item"><a class="page-link" href="#p3">3</a></li>
+            <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+            <li class="page-item"><a class="page-link" href="#p6">6</a></li>
+            <li class="page-item"><a class="page-link" href="#next" aria-label="Next"><i class="bi bi-chevron-right"></i></a></li>
+          </ul>
+        </nav>
+
+        <!-- Empty State Design Reference -->
+        <div class="mt-5 pt-4 border-top border-secondary border-opacity-25">
+          <div class="small vx-text-muted text-uppercase fw-semibold mb-3" style="letter-spacing: 0.08em;">
+            <i class="bi bi-eye me-1"></i> UI Component Preview &mdash; Empty Search State
+          </div>
+          <div class="vx-empty-state">
+            <div class="vx-empty-icon"><i class="bi bi-search"></i></div>
+            <h3 class="h5 fw-bold mb-2">No products match your filters</h3>
+            <p class="vx-text-secondary small mx-auto mb-4" style="max-width: 400px;">
+              Try clearing one or more active filters, broadening your price range, or searching for a different keyword.
+            </p>
+            <button type="button" class="btn-vx-primary">
+              <i class="bi bi-arrow-counterclockwise"></i> Reset All Filters
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile Offcanvas Filters -->
+<div class="offcanvas offcanvas-start vx-offcanvas" tabindex="-1" id="vxFilterOffcanvas" aria-labelledby="vxFilterOffcanvasLabel">
+  <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+    <h5 class="offcanvas-title fw-bold" id="vxFilterOffcanvasLabel">
+      <i class="bi bi-sliders me-2 vx-text-accent"></i>Filter Products
+    </h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="vx-filter-group">
+      <h3 class="vx-filter-title">Categories</h3>
+      <div class="form-check vx-check-row">
+        <input class="form-check-input" type="checkbox" id="mCatElec" checked>
+        <label class="form-check-label" for="mCatElec">Electronics &amp; Audio</label>
+        <span class="vx-count">18</span>
+      </div>
+      <div class="form-check vx-check-row">
+        <input class="form-check-input" type="checkbox" id="mCatWatch">
+        <label class="form-check-label" for="mCatWatch">Watches &amp; Wearables</label>
+        <span class="vx-count">9</span>
+      </div>
+      <div class="form-check vx-check-row">
+        <input class="form-check-input" type="checkbox" id="mCatShoes">
+        <label class="form-check-label" for="mCatShoes">Footwear &amp; Sneakers</label>
+        <span class="vx-count">8</span>
+      </div>
+    </div>
+
+    <div class="vx-filter-group">
+      <div class="d-flex justify-content-between mb-2">
+        <h3 class="vx-filter-title mb-0">Price Range</h3>
+        <span class="small vx-text-cyan fw-semibold">$50 &ndash; $450</span>
+      </div>
+      <input type="range" class="form-range" min="0" max="600" value="450" aria-label="Max price">
+    </div>
+
+    <div class="vx-filter-group border-0 mb-3">
+      <h3 class="vx-filter-title">Availability</h3>
+      <div class="form-check vx-check-row">
+        <input class="form-check-input" type="checkbox" id="mAvStock" checked>
+        <label class="form-check-label" for="mAvStock">In Stock Only</label>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-4">
+      <button type="button" class="btn-vx-secondary flex-fill" data-bs-dismiss="offcanvas">Clear</button>
+      <button type="button" class="btn-vx-primary flex-fill" data-bs-dismiss="offcanvas">Apply Filters</button>
+    </div>
+  </div>
+</div>

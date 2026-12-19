@@ -1,0 +1,162 @@
+/* Order Detail Page Styles (inside existing product-detail component) */
+
+.vx-detail-card {
+  background: #171B25;
+  border: 1px solid #293244;
+  border-radius: 1.25rem;
+}
+
+/* Horizontal Tracking Timeline (Desktop) */
+.vx-timeline {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+  position: relative;
+}
+
+.vx-tl-step {
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vx-tl-step::before {
+  content: '';
+  position: absolute;
+  top: 1.25rem;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: #293244;
+  z-index: 0;
+}
+
+.vx-tl-step:first-child::before {
+  display: none;
+}
+
+.vx-tl-step.is-done::before,
+.vx-tl-step.is-current::before {
+  background: linear-gradient(90deg, #22C55E, #8B5CF6);
+}
+
+.vx-tl-node {
+  position: relative;
+  z-index: 1;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: #64748B;
+  background: #12151D;
+  border: 2px solid #293244;
+  margin-bottom: 0.65rem;
+}
+
+.vx-tl-step.is-done .vx-tl-node {
+  color: #FFFFFF;
+  background: #22C55E;
+  border-color: #22C55E;
+}
+
+.vx-tl-step.is-current .vx-tl-node {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #8B5CF6, #06B6D4);
+  border-color: #A78BFA;
+  box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.22);
+}
+
+.vx-tl-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #94A3B8;
+  margin-bottom: 0.15rem;
+}
+
+.vx-tl-step.is-done .vx-tl-title,
+.vx-tl-step.is-current .vx-tl-title {
+  color: #F8FAFC;
+}
+
+.vx-tl-time {
+  font-size: 0.72rem;
+  color: #64748B;
+}
+
+/* Ordered Product Rows */
+.vx-item-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(41, 50, 68, 0.85);
+}
+
+.vx-item-row img {
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 0.85rem;
+  object-fit: cover;
+  border: 1px solid #293244;
+  background: #12151D;
+  flex-shrink: 0;
+}
+
+/* Info Card Icons */
+.vx-info-icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #C4B5FD;
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.vx-info-cyan {
+  color: #67E8F9;
+  background: rgba(6, 182, 212, 0.14);
+  border-color: rgba(6, 182, 212, 0.3);
+}
+
+.vx-help-card {
+  background: radial-gradient(circle at 100% 0%, rgba(6, 182, 212, 0.12), transparent 55%),
+              #12151D;
+  border: 1px solid #293244;
+  border-radius: 1.25rem;
+}
+
+/* Vertical Timeline on Tablet & Mobile */
+@media (max-width: 991.98px) {
+  .vx-timeline {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .vx-tl-step {
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .vx-tl-step::before {
+    top: -1rem;
+    left: 1.22rem;
+    width: 2px;
+    height: 1rem;
+  }
+
+  .vx-tl-node {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+}

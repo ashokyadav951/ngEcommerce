@@ -1,0 +1,350 @@
+<section class="vx-page">
+  <div class="container">
+    <!-- Page Header -->
+    <div class="vx-page-header">
+      <nav aria-label="Breadcrumb">
+        <ol class="vx-breadcrumb">
+          <li><a href="/home">Home</a></li>
+          <li class="vx-breadcrumb-sep"><i class="bi bi-chevron-right"></i></li>
+          <li class="active" aria-current="page">My Orders</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3">
+        <div>
+          <h1 class="h2 fw-bold mb-1">My Orders</h1>
+          <p class="vx-text-secondary mb-0">
+            Track active shipments, download invoices, and review your complete order history.
+          </p>
+        </div>
+
+        <div class="position-relative vx-order-search">
+          <i class="bi bi-search vx-search-ico" aria-hidden="true"></i>
+          <input
+            type="search"
+            class="form-control vx-input vx-search-pad"
+            placeholder="Search order ID or item..."
+            aria-label="Search orders"
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Account Stats -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3">
+        <div class="vx-stat-tile">
+          <div class="vx-stat-icon"><i class="bi bi-box-seam"></i></div>
+          <div>
+            <div class="vx-stat-num">12</div>
+            <div class="small vx-text-secondary">Total Orders</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="vx-stat-tile">
+          <div class="vx-stat-icon vx-stat-cyan"><i class="bi bi-truck"></i></div>
+          <div>
+            <div class="vx-stat-num">3</div>
+            <div class="small vx-text-secondary">In Transit</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="vx-stat-tile">
+          <div class="vx-stat-icon vx-stat-green"><i class="bi bi-check2-circle"></i></div>
+          <div>
+            <div class="vx-stat-num">6</div>
+            <div class="small vx-text-secondary">Delivered</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="vx-stat-tile">
+          <div class="vx-stat-icon vx-stat-amber"><i class="bi bi-wallet2"></i></div>
+          <div>
+            <div class="vx-stat-num">$2,840</div>
+            <div class="small vx-text-secondary">Total Spent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Filter Pills -->
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+      <button type="button" class="vx-status-tab active">All Orders <span class="vx-tab-count">12</span></button>
+      <button type="button" class="vx-status-tab">Processing <span class="vx-tab-count">2</span></button>
+      <button type="button" class="vx-status-tab">Shipped <span class="vx-tab-count">3</span></button>
+      <button type="button" class="vx-status-tab">Delivered <span class="vx-tab-count">6</span></button>
+      <button type="button" class="vx-status-tab">Cancelled <span class="vx-tab-count">1</span></button>
+    </div>
+
+    <!-- Orders List -->
+    <div class="d-flex flex-column gap-3">
+      <!-- Order 1: Shipped / Out for Delivery -->
+      <article class="vx-order-card">
+        <div class="vx-order-top">
+          <div class="d-flex flex-wrap align-items-center gap-3 gap-md-4">
+            <div>
+              <div class="vx-meta-lbl">Order ID</div>
+              <div class="fw-bold text-white">#VLX-2026-8492</div>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Order Date</div>
+              <div class="small text-white">Dec 18, 2026</div>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Payment</div>
+              <span class="vx-badge vx-badge-success"><i class="bi bi-check-circle-fill"></i> Paid</span>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Total</div>
+              <div class="fw-bold text-white">$581.65</div>
+            </div>
+          </div>
+          <span class="vx-badge vx-badge-cyan"><i class="bi bi-truck"></i> Out for Delivery</span>
+        </div>
+
+        <div class="vx-order-body">
+          <div class="d-flex align-items-center gap-3 flex-grow-1 min-w-0">
+            <div class="vx-thumb-stack">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=200&q=80" alt="Aura Studio Pro ANC">
+              <span class="vx-more-count">+2</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="h6 fw-bold mb-1 text-truncate">Aura Studio Pro ANC &amp; 2 more items</h3>
+              <div class="small vx-text-secondary">
+                <i class="bi bi-calendar-event me-1 vx-text-cyan"></i>Est. Delivery: <strong class="text-white">Today, by 8:00 PM</strong>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn-vx-secondary py-2 px-3 small">
+              <i class="bi bi-geo-alt"></i> Track Order
+            </button>
+            <a href="/product-datails" class="btn-vx-primary py-2 px-3 small">
+              View Details <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Order 2: Delivered -->
+      <article class="vx-order-card">
+        <div class="vx-order-top">
+          <div class="d-flex flex-wrap align-items-center gap-3 gap-md-4">
+            <div>
+              <div class="vx-meta-lbl">Order ID</div>
+              <div class="fw-bold text-white">#VLX-2026-8340</div>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Order Date</div>
+              <div class="small text-white">Dec 04, 2026</div>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Payment</div>
+              <span class="vx-badge vx-badge-success"><i class="bi bi-check-circle-fill"></i> Paid</span>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Total</div>
+              <div class="fw-bold text-white">$148.00</div>
+            </div>
+          </div>
+          <span class="vx-badge vx-badge-success"><i class="bi bi-bag-check-fill"></i> Delivered</span>
+        </div>
+
+        <div class="vx-order-body">
+          <div class="d-flex align-items-center gap-3 flex-grow-1 min-w-0">
+            <div class="vx-thumb-stack">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=200&q=80" alt="AeroPulse Knit Runner Sneakers">
+            </div>
+            <div class="min-w-0">
+              <h3 class="h6 fw-bold mb-1 text-truncate">AeroPulse Knit Runner Sneakers &mdash; Crimson</h3>
+              <div class="small vx-text-secondary">
+                <i class="bi bi-check2 me-1 text-success"></i>Delivered on <strong class="text-white">Dec 07, 2026</strong>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn-vx-secondary py-2 px-3 small">
+              <i class="bi bi-arrow-repeat"></i> Buy Again
+            </button>
+            <a href="/product-datails" class="btn-vx-primary py-2 px-3 small">
+              View Details <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Order 3: Processing -->
+      <article class="vx-order-card">
+        <div class="vx-order-top">
+          <div class="d-flex flex-wrap align-items-center gap-3 gap-md-4">
+            <div>
+              <div class="vx-meta-lbl">Order ID</div>
+              <div class="fw-bold text-white">#VLX-2026-8511</div>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Order Date</div>
+              <div class="small text-white">Dec 19, 2026</div>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Payment</div>
+              <span class="vx-badge vx-badge-success"><i class="bi bi-check-circle-fill"></i> Paid</span>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Total</div>
+              <div class="fw-bold text-white">$399.00</div>
+            </div>
+          </div>
+          <span class="vx-badge vx-badge-warning"><i class="bi bi-hourglass-split"></i> Processing</span>
+        </div>
+
+        <div class="vx-order-body">
+          <div class="d-flex align-items-center gap-3 flex-grow-1 min-w-0">
+            <div class="vx-thumb-stack">
+              <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=200&q=80" alt="Titanium Series X Smartwatch">
+            </div>
+            <div class="min-w-0">
+              <h3 class="h6 fw-bold mb-1 text-truncate">Titanium Series X GPS Smartwatch 45mm</h3>
+              <div class="small vx-text-secondary">
+                <i class="bi bi-calendar-event me-1 text-warning"></i>Est. Delivery: <strong class="text-white">Dec 23, 2026</strong>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn-vx-secondary py-2 px-3 small">
+              <i class="bi bi-geo-alt"></i> Track Order
+            </button>
+            <a href="/product-datails" class="btn-vx-primary py-2 px-3 small">
+              View Details <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Order 4: Shipped -->
+      <article class="vx-order-card">
+        <div class="vx-order-top">
+          <div class="d-flex flex-wrap align-items-center gap-3 gap-md-4">
+            <div>
+              <div class="vx-meta-lbl">Order ID</div>
+              <div class="fw-bold text-white">#VLX-2026-8455</div>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Order Date</div>
+              <div class="small text-white">Dec 15, 2026</div>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Payment</div>
+              <span class="vx-badge vx-badge-success"><i class="bi bi-check-circle-fill"></i> Paid</span>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Total</div>
+              <div class="fw-bold text-white">$124.00</div>
+            </div>
+          </div>
+          <span class="vx-badge vx-badge-violet"><i class="bi bi-box-seam"></i> Shipped</span>
+        </div>
+
+        <div class="vx-order-body">
+          <div class="d-flex align-items-center gap-3 flex-grow-1 min-w-0">
+            <div class="vx-thumb-stack">
+              <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=200&q=80" alt="Arc Studio LED Desk Lamp">
+            </div>
+            <div class="min-w-0">
+              <h3 class="h6 fw-bold mb-1 text-truncate">Arc Studio Matte LED Ambient Desk Lamp</h3>
+              <div class="small vx-text-secondary">
+                <i class="bi bi-calendar-event me-1 vx-text-accent"></i>Est. Delivery: <strong class="text-white">Dec 21, 2026</strong>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn-vx-secondary py-2 px-3 small">
+              <i class="bi bi-geo-alt"></i> Track Order
+            </button>
+            <a href="/product-datails" class="btn-vx-primary py-2 px-3 small">
+              View Details <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Order 5: Cancelled -->
+      <article class="vx-order-card is-cancelled">
+        <div class="vx-order-top">
+          <div class="d-flex flex-wrap align-items-center gap-3 gap-md-4">
+            <div>
+              <div class="vx-meta-lbl">Order ID</div>
+              <div class="fw-bold text-white">#VLX-2026-8198</div>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Order Date</div>
+              <div class="small text-white">Nov 24, 2026</div>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Payment</div>
+              <span class="vx-badge vx-badge-danger"><i class="bi bi-arrow-counterclockwise"></i> Refunded</span>
+            </div>
+            <div>
+              <div class="vx-meta-lbl">Total</div>
+              <div class="fw-bold text-white">$245.00</div>
+            </div>
+          </div>
+          <span class="vx-badge vx-badge-danger"><i class="bi bi-x-circle-fill"></i> Cancelled</span>
+        </div>
+
+        <div class="vx-order-body">
+          <div class="d-flex align-items-center gap-3 flex-grow-1 min-w-0">
+            <div class="vx-thumb-stack">
+              <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=200&q=80" alt="Polaroid Studio Camera">
+            </div>
+            <div class="min-w-0">
+              <h3 class="h6 fw-bold mb-1 text-truncate">Polaroid Studio Edition Instant Camera</h3>
+              <div class="small vx-text-secondary">
+                <i class="bi bi-info-circle me-1"></i>Refund completed to Visa &bull;&bull;&bull;&bull; 4242 on Nov 27, 2026
+              </div>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="/product-list" class="btn-vx-secondary py-2 px-3 small">
+              <i class="bi bi-bag"></i> Reorder
+            </a>
+            <a href="/product-datails" class="btn-vx-ghost py-2 px-3 small">
+              View Details
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Pagination -->
+    <nav class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 mt-5" aria-label="Orders pagination">
+      <span class="small vx-text-secondary">Showing 1&ndash;5 of 12 orders</span>
+      <ul class="pagination vx-pagination mb-0">
+        <li class="page-item disabled"><a class="page-link" href="#prev" aria-label="Previous"><i class="bi bi-chevron-left"></i></a></li>
+        <li class="page-item active"><a class="page-link" href="#p1">1</a></li>
+        <li class="page-item"><a class="page-link" href="#p2">2</a></li>
+        <li class="page-item"><a class="page-link" href="#p3">3</a></li>
+        <li class="page-item"><a class="page-link" href="#next" aria-label="Next"><i class="bi bi-chevron-right"></i></a></li>
+      </ul>
+    </nav>
+
+    <!-- Empty State Design Reference -->
+    <div class="mt-5 pt-4 border-top border-secondary border-opacity-25">
+      <div class="small vx-text-muted text-uppercase fw-semibold mb-3" style="letter-spacing: 0.08em;">
+        <i class="bi bi-eye me-1"></i> UI Component Preview &mdash; Empty Orders State
+      </div>
+      <div class="vx-empty-state">
+        <div class="vx-empty-icon"><i class="bi bi-box-seam"></i></div>
+        <h3 class="h5 fw-bold mb-2">No orders found</h3>
+        <p class="vx-text-secondary small mx-auto mb-4" style="max-width: 380px;">
+          You haven&rsquo;t placed any orders matching this filter yet. Explore our latest drops to get started.
+        </p>
+        <a href="/product-list" class="btn-vx-primary">
+          <i class="bi bi-bag-plus"></i> Start Shopping
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
