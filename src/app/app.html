@@ -9,9 +9,9 @@
             class="vx-promo-code">VELORIX20</span></span>
       </div>
       <div class="d-none d-md-flex align-items-center gap-3 vx-ann-text">
-        <a href="/my-orders" class="vx-top-link"><i class="bi bi-truck me-1"></i>Track Order</a>
+        <a javascript="void(0)" routerLink="/my-orders" class="vx-top-link"><i class="bi bi-truck me-1"></i>Track Order</a>
         <span class="vx-ann-sep" aria-hidden="true">|</span>
-        <a href="/product-list" class="vx-top-link"><i class="bi bi-stars me-1"></i>New Arrivals</a>
+        <a javascript="void(0)" routerLink="/product-list" class="vx-top-link"><i class="bi bi-stars me-1"></i>New Arrivals</a>
       </div>
     </div>
   </div>
@@ -21,7 +21,7 @@
     <nav class="navbar navbar-expand-lg py-0" aria-label="Main navigation">
       <div class="container vx-navbar-inner">
         <!-- LEFT: Brand Logo -->
-        <a class="vx-brand d-inline-flex align-items-center gap-2 flex-shrink-0" href="/home">
+        <a class="vx-brand d-inline-flex align-items-center gap-2 flex-shrink-0" javascript="void(0)" routerLink="/home">
           <span class="vx-brand-mark" aria-hidden="true">
             <i class="bi bi-hexagon-fill"></i>
           </span>
@@ -38,7 +38,7 @@
             <i class="bi bi-cart3"></i>
             <span class="vx-cart-badge">{{ cartList().length }}</span>
           </button>
-          <a href="/login" class="vx-nav-icon" aria-label="Account login">
+          <a javascript="void(0)" routerLink="/login" class="vx-nav-icon" aria-label="Account login">
             <i class="bi bi-person"></i>
           </a>
           <button class="vx-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#vxMainNavbar"
@@ -52,54 +52,54 @@
           <!-- CENTER: Primary Navigation -->
           <ul class="vx-nav-list mx-lg-auto mb-3 mb-lg-0 mt-3 mt-lg-0">
             <li class="vx-nav-item">
-              <a class="vx-nav-link" href="/home">
+              <a class="vx-nav-link" javascript="void(0)" routerLink="/home">
                 <i class="bi bi-house d-lg-none me-2"></i>Home
               </a>
             </li>
             <li class="vx-nav-item">
-              <a class="vx-nav-link" href="/product-list">
+              <a class="vx-nav-link" javascript="void(0)" routerLink="/product-list">
                 <i class="bi bi-grid d-lg-none me-2"></i>Shop
               </a>
             </li>
             <!-- CSS-Only Hover/Focus Dropdown -->
             <li class="vx-nav-item vx-has-dropdown">
-              <a class="vx-nav-link vx-dropdown-trigger" href="/product-list" aria-haspopup="true">
+              <a class="vx-nav-link vx-dropdown-trigger" javascript="void(0)" routerLink="/product-list" aria-haspopup="true">
                 <i class="bi bi-collection d-lg-none me-2"></i>Categories
                 <i class="bi bi-chevron-down vx-chevron" aria-hidden="true"></i>
               </a>
               <ul class="vx-dropdown-panel" aria-label="Product categories">
                 <li>
-                  <a class="vx-dropdown-link" href="/product-list">
+                  <a class="vx-dropdown-link" javascript="void(0)" routerLink="/product-list">
                     <i class="bi bi-headphones vx-text-accent"></i>
                     <span>Electronics &amp; Audio</span>
                   </a>
                 </li>
                 <li>
-                  <a class="vx-dropdown-link" href="/product-list">
+                  <a class="vx-dropdown-link" javascript="void(0)" routerLink="/product-list">
                     <i class="bi bi-smartwatch vx-text-cyan"></i>
                     <span>Watches &amp; Wearables</span>
                   </a>
                 </li>
                 <li>
-                  <a class="vx-dropdown-link" href="/product-list">
+                  <a class="vx-dropdown-link" javascript="void(0)" routerLink="/product-list">
                     <i class="bi bi-bag vx-text-accent"></i>
                     <span>Fashion &amp; Apparel</span>
                   </a>
                 </li>
                 <li>
-                  <a class="vx-dropdown-link" href="/product-list">
+                  <a class="vx-dropdown-link" javascript="void(0)" routerLink="/product-list">
                     <i class="bi bi-lightning-charge vx-text-cyan"></i>
                     <span>Footwear &amp; Sneakers</span>
                   </a>
                 </li>
                 <li>
-                  <a class="vx-dropdown-link" href="/product-list">
+                  <a class="vx-dropdown-link" javascript="void(0)" routerLink="/product-list">
                     <i class="bi bi-gem vx-text-accent"></i>
                     <span>Accessories</span>
                   </a>
                 </li>
                 <li>
-                  <a class="vx-dropdown-link" href="/product-list">
+                  <a class="vx-dropdown-link" javascript="void(0)" routerLink="/product-list">
                     <i class="bi bi-lamp vx-text-cyan"></i>
                     <span>Home &amp; Living</span>
                   </a>
@@ -107,7 +107,7 @@
               </ul>
             </li>
             <li class="vx-nav-item">
-              <a class="vx-nav-link" href="/my-orders">
+              <a class="vx-nav-link" javascript="void(0)" routerLink="/my-orders">
                 <i class="bi bi-box-seam d-lg-none me-2"></i>Orders
               </a>
             </li>
@@ -125,7 +125,7 @@
 
             <!-- Desktop Action Icons -->
             <div class="d-none d-lg-flex align-items-center gap-2 flex-shrink-0">
-              <a href="/product-list" class="vx-nav-icon position-relative" aria-label="Wishlist" title="Wishlist">
+              <a javascript="void(0)" routerLink="/product-list" class="vx-nav-icon position-relative" aria-label="Wishlist" title="Wishlist">
                 <i class="bi bi-heart"></i>
                 <span class="vx-dot-badge"></span>
               </a>
@@ -154,7 +154,7 @@
               </div>
               } @else {
               <!-- Logged-out User -->
-              <a routerLink="/login" href="javascript:void(0)" class="vx-account-btn">
+              <a routerLink="/login" javascript="void(0)" routerLink="javascript:void(0)" class="vx-account-btn">
                 <i class="bi bi-person"></i>
                 <span>Sign In</span>
               </a>
@@ -164,11 +164,11 @@
             <!-- Mobile Action Buttons -->
             <div class="d-flex flex-column d-lg-none gap-2 pt-1">
               <div class="d-flex align-items-center gap-2">
-                <a href="/product-list" class="btn-vx-secondary flex-fill py-2">
+                <a javascript="void(0)" routerLink="/product-list" class="btn-vx-secondary flex-fill py-2">
                   <i class="bi bi-heart"></i> Wishlist
                 </a>
                 <!-- Logged-out state -->
-                <a href="/login" class="btn-vx-primary flex-fill py-2">
+                <a javascript="void(0)" routerLink="/login" class="btn-vx-primary flex-fill py-2">
                   <i class="bi bi-person"></i> Sign In
                 </a>
               </div>
@@ -235,7 +235,7 @@
       <!-- Footer Links Grid -->
       <div class="row g-4 pb-5">
         <div class="col-lg-4 col-md-6">
-          <a class="vx-brand d-inline-flex align-items-center gap-2 mb-3" href="/home">
+          <a class="vx-brand d-inline-flex align-items-center gap-2 mb-3" javascript="void(0)" routerLink="/home">
             <span class="vx-brand-mark" aria-hidden="true">
               <i class="bi bi-hexagon-fill"></i>
             </span>
@@ -249,44 +249,44 @@
             living essentials crafted for everyday excellence.
           </p>
           <div class="d-flex align-items-center gap-2">
-            <a href="#top" class="vx-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-            <a href="#top" class="vx-social-link" aria-label="Twitter X"><i class="bi bi-twitter-x"></i></a>
-            <a href="#top" class="vx-social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-            <a href="#top" class="vx-social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#top" class="vx-social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a javascript="void(0)" routerLink="#top" class="vx-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a javascript="void(0)" routerLink="#top" class="vx-social-link" aria-label="Twitter X"><i class="bi bi-twitter-x"></i></a>
+            <a javascript="void(0)" routerLink="#top" class="vx-social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a javascript="void(0)" routerLink="#top" class="vx-social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a javascript="void(0)" routerLink="#top" class="vx-social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           </div>
         </div>
 
         <div class="col-6 col-md-3 col-lg-2">
           <h6 class="vx-footer-heading">Quick Links</h6>
           <ul class="vx-footer-links list-unstyled mb-0">
-            <li><a href="/home">Home</a></li>
-            <li><a href="/product-list">Shop All</a></li>
-            <li><a href="/product-list">Featured Drops</a></li>
-            <li><a href="/product-list">Best Sellers</a></li>
-            <li><a href="/checkout">Cart &amp; Checkout</a></li>
+            <li><a javascript="void(0)" routerLink="/home">Home</a></li>
+            <li><a javascript="void(0)" routerLink="/product-list">Shop All</a></li>
+            <li><a javascript="void(0)" routerLink="/product-list">Featured Drops</a></li>
+            <li><a javascript="void(0)" routerLink="/product-list">Best Sellers</a></li>
+            <li><a javascript="void(0)" routerLink="/checkout">Cart &amp; Checkout</a></li>
           </ul>
         </div>
 
         <div class="col-6 col-md-3 col-lg-2">
           <h6 class="vx-footer-heading">Customer Care</h6>
           <ul class="vx-footer-links list-unstyled mb-0">
-            <li><a href="/my-orders">My Orders</a></li>
-            <li><a href="/product-datails">Track Order</a></li>
-            <li><a href="/home">Returns &amp; Refunds</a></li>
-            <li><a href="/home">Shipping Info</a></li>
-            <li><a href="/home">Contact Us</a></li>
+            <li><a javascript="void(0)" routerLink="/my-orders">My Orders</a></li>
+            <li><a javascript="void(0)" routerLink="/product-datails">Track Order</a></li>
+            <li><a javascript="void(0)" routerLink="/home">Returns &amp; Refunds</a></li>
+            <li><a javascript="void(0)" routerLink="/home">Shipping Info</a></li>
+            <li><a javascript="void(0)" routerLink="/home">Contact Us</a></li>
           </ul>
         </div>
 
         <div class="col-6 col-md-3 col-lg-2">
           <h6 class="vx-footer-heading">Company</h6>
           <ul class="vx-footer-links list-unstyled mb-0">
-            <li><a href="/home">About Velorix</a></li>
-            <li><a href="/home">Careers</a></li>
-            <li><a href="/home">Privacy Policy</a></li>
-            <li><a href="/home">Terms &amp; Conditions</a></li>
-            <li><a href="/home">Cookie Preferences</a></li>
+            <li><a javascript="void(0)" routerLink="/home">About Velorix</a></li>
+            <li><a javascript="void(0)" routerLink="/home">Careers</a></li>
+            <li><a javascript="void(0)" routerLink="/home">Privacy Policy</a></li>
+            <li><a javascript="void(0)" routerLink="/home">Terms &amp; Conditions</a></li>
+            <li><a javascript="void(0)" routerLink="/home">Cookie Preferences</a></li>
           </ul>
         </div>
 
@@ -322,11 +322,11 @@
           &copy; 2026 VELORIX Inc. All rights reserved. Crafted for modern commerce.
         </p>
         <div class="d-flex align-items-center gap-3 small vx-text-secondary">
-          <a href="/home" class="vx-bottom-link">Privacy Policy</a>
+          <a javascript="void(0)" routerLink="/home" class="vx-bottom-link">Privacy Policy</a>
           <span class="opacity-25">&bull;</span>
-          <a href="/home" class="vx-bottom-link">Terms &amp; Conditions</a>
+          <a javascript="void(0)" routerLink="/home" class="vx-bottom-link">Terms &amp; Conditions</a>
           <span class="opacity-25">&bull;</span>
-          <a href="/home" class="vx-bottom-link">Accessibility</a>
+          <a javascript="void(0)" routerLink="/home" class="vx-bottom-link">Accessibility</a>
         </div>
       </div>
     </div>
