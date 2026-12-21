@@ -4,377 +4,318 @@
     <div class="vx-page-header">
       <nav aria-label="Breadcrumb">
         <ol class="vx-breadcrumb">
-          <li><a href="/home">Home</a></li>
-          <li class="vx-breadcrumb-sep"><i class="bi bi-chevron-right"></i></li>
-          <li><a href="/product-list">Shop</a></li>
+          <li><a routerLink="/home">Home</a></li>
           <li class="vx-breadcrumb-sep"><i class="bi bi-chevron-right"></i></li>
           <li class="active" aria-current="page">Checkout</li>
         </ol>
       </nav>
       <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
         <div>
-          <h1 class="h2 fw-bold mb-1">Secure Checkout</h1>
-          <p class="vx-text-secondary mb-0">Complete your order details below &middot; 256-bit SSL protected</p>
+          <h1 class="h2 fw-bold mb-1">Checkout</h1>
+          <p class="vx-text-secondary mb-0">Enter your delivery details below to place your order.</p>
         </div>
-        <span class="vx-badge vx-badge-success align-self-start align-self-md-auto px-3 py-2">
-          <i class="bi bi-shield-lock-fill"></i> Encrypted Session
+        <span class="vx-badge vx-badge-cyan align-self-start align-self-md-auto px-3 py-2">
+          <i class="bi bi-info-circle"></i> POC Mode &middot; No Payment
         </span>
       </div>
     </div>
 
-    <div class="row g-4">
-      <!-- LEFT COLUMN -->
-      <div class="col-lg-7 col-xl-8">
-        <!-- 1. Checkout Progress Indicator -->
-        <div class="vx-surface p-3 p-sm-4 mb-4">
-          <div class="vx-steps">
-            <div class="vx-step is-done">
-              <span class="vx-step-circle"><i class="bi bi-check-lg"></i></span>
-              <span class="vx-step-label">Cart</span>
-            </div>
-            <div class="vx-step-line is-done"></div>
-            <div class="vx-step is-active">
-              <span class="vx-step-circle">2</span>
-              <span class="vx-step-label">Shipping</span>
-            </div>
-            <div class="vx-step-line"></div>
-            <div class="vx-step">
-              <span class="vx-step-circle">3</span>
-              <span class="vx-step-label">Payment</span>
-            </div>
-            <div class="vx-step-line"></div>
-            <div class="vx-step">
-              <span class="vx-step-circle">4</span>
-              <span class="vx-step-label">Review</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. Contact Information -->
-        <div class="vx-checkout-card mb-4">
-          <div class="vx-card-head">
-            <div class="d-flex align-items-center gap-2">
-              <span class="vx-step-num">1</span>
-              <h2 class="h6 fw-bold mb-0">Contact Information</h2>
-            </div>
-            <span class="small vx-text-secondary">Have an account? <a href="/login" class="vx-text-accent">Sign in</a></span>
-          </div>
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label for="coEmail" class="form-label vx-label">Email Address</label>
-              <input id="coEmail" type="email" class="form-control vx-input" value="arjun.mehta&#64;example.com" placeholder="you&#64;example.com">
-            </div>
-            <div class="col-md-6">
-              <label for="coPhone" class="form-label vx-label">Phone Number</label>
-              <input id="coPhone" type="tel" class="form-control vx-input" value="+1 (415) 555-0182" placeholder="+1 (000) 000-0000">
-            </div>
-            <div class="col-12">
-              <div class="form-check">
-                <input class="form-check-input" type="checkbox" id="coSmsUpdates" checked>
-                <label class="form-check-label small vx-text-secondary" for="coSmsUpdates">
-                  Send me real-time SMS and email delivery updates for this order.
-                </label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Shipping Address -->
-        <div class="vx-checkout-card mb-4">
-          <div class="vx-card-head">
-            <div class="d-flex align-items-center gap-2">
-              <span class="vx-step-num">2</span>
-              <h2 class="h6 fw-bold mb-0">Shipping Address</h2>
-            </div>
-            <i class="bi bi-geo-alt vx-text-cyan"></i>
-          </div>
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label for="shFirst" class="form-label vx-label">First Name</label>
-              <input id="shFirst" type="text" class="form-control vx-input" value="Arjun">
-            </div>
-            <div class="col-md-6">
-              <label for="shLast" class="form-label vx-label">Last Name</label>
-              <input id="shLast" type="text" class="form-control vx-input" value="Mehta">
-            </div>
-            <div class="col-12">
-              <label for="shStreet" class="form-label vx-label">Street Address</label>
-              <input id="shStreet" type="text" class="form-control vx-input" value="742 Evergreen Terrace, Suite 4B">
-            </div>
-            <div class="col-md-5">
-              <label for="shCity" class="form-label vx-label">City</label>
-              <input id="shCity" type="text" class="form-control vx-input" value="San Francisco">
-            </div>
-            <div class="col-md-4">
-              <label for="shState" class="form-label vx-label">State / Region</label>
-              <select id="shState" class="form-select vx-input">
-                <option selected>California</option>
-                <option>New York</option>
-                <option>Texas</option>
-                <option>Washington</option>
-              </select>
-            </div>
-            <div class="col-md-3">
-              <label for="shZip" class="form-label vx-label">Postal Code</label>
-              <input id="shZip" type="text" class="form-control vx-input" value="94107">
-            </div>
-            <div class="col-12">
-              <label for="shCountry" class="form-label vx-label">Country</label>
-              <select id="shCountry" class="form-select vx-input">
-                <option selected>United States</option>
-                <option>Canada</option>
-                <option>United Kingdom</option>
-                <option>India</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Delivery Method -->
-        <div class="vx-checkout-card mb-4">
-          <div class="vx-card-head">
-            <div class="d-flex align-items-center gap-2">
-              <span class="vx-step-num">3</span>
-              <h2 class="h6 fw-bold mb-0">Delivery Method</h2>
-            </div>
-            <i class="bi bi-truck vx-text-accent"></i>
-          </div>
-
-          <div class="d-flex flex-column gap-3">
-            <label class="vx-option-card">
-              <input type="radio" name="deliveryMethod" class="form-check-input mt-0">
-              <div class="flex-grow-1">
-                <div class="d-flex align-items-center justify-content-between">
-                  <span class="fw-semibold text-white">Standard Insured Shipping</span>
-                  <span class="vx-badge vx-badge-success">Free</span>
-                </div>
-                <div class="small vx-text-secondary">Estimated delivery: Dec 24 &ndash; Dec 27 (4&ndash;6 business days)</div>
-              </div>
-            </label>
-
-            <label class="vx-option-card is-selected">
-              <input type="radio" name="deliveryMethod" class="form-check-input mt-0" checked>
-              <div class="flex-grow-1">
-                <div class="d-flex align-items-center justify-content-between">
-                  <span class="fw-semibold text-white">Express Air Priority <span class="vx-badge vx-badge-violet ms-2">Selected</span></span>
-                  <span class="fw-bold text-white">$14.00</span>
-                </div>
-                <div class="small vx-text-secondary">Estimated delivery: Dec 21 &ndash; Dec 22 (1&ndash;2 business days)</div>
-              </div>
-            </label>
-
-            <label class="vx-option-card">
-              <input type="radio" name="deliveryMethod" class="form-check-input mt-0">
-              <div class="flex-grow-1">
-                <div class="d-flex align-items-center justify-content-between">
-                  <span class="fw-semibold text-white">Same-Day White Glove Courier</span>
-                  <span class="fw-bold text-white">$29.00</span>
-                </div>
-                <div class="small vx-text-secondary">Arrives today before 9:00 PM in eligible metro areas</div>
-              </div>
-            </label>
-          </div>
-        </div>
-
-        <!-- 5. Payment Method -->
-        <div class="vx-checkout-card mb-4">
-          <div class="vx-card-head">
-            <div class="d-flex align-items-center gap-2">
-              <span class="vx-step-num">4</span>
-              <h2 class="h6 fw-bold mb-0">Payment Method</h2>
-            </div>
-            <i class="bi bi-credit-card vx-text-cyan"></i>
-          </div>
-
-          <!-- Payment Option Grid -->
-          <div class="row g-2 mb-4">
-            <div class="col-6 col-sm-3">
-              <div class="vx-pay-tab is-selected">
-                <i class="bi bi-credit-card-2-front"></i>
-                <span>Card</span>
-              </div>
-            </div>
-            <div class="col-6 col-sm-3">
-              <div class="vx-pay-tab">
-                <i class="bi bi-phone"></i>
-                <span>UPI / Wallet</span>
-              </div>
-            </div>
-            <div class="col-6 col-sm-3">
-              <div class="vx-pay-tab">
-                <i class="bi bi-paypal"></i>
-                <span>PayPal</span>
-              </div>
-            </div>
-            <div class="col-6 col-sm-3">
-              <div class="vx-pay-tab">
-                <i class="bi bi-cash-stack"></i>
-                <span>COD</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Selected Card Fields -->
-          <div class="p-3 p-sm-4 rounded-3 vx-inner-panel">
-            <div class="row g-3">
-              <div class="col-12">
-                <label for="cardNum" class="form-label vx-label">Card Number</label>
-                <div class="position-relative">
-                  <input id="cardNum" type="text" class="form-control vx-input pe-5" value="4532  ••••  ••••  4242" placeholder="0000 0000 0000 0000">
-                  <i class="bi bi-credit-card-fill vx-card-end-icon" aria-hidden="true"></i>
-                </div>
-              </div>
-              <div class="col-12">
-                <label for="cardName" class="form-label vx-label">Cardholder Name</label>
-                <input id="cardName" type="text" class="form-control vx-input" value="Arjun Mehta">
-              </div>
-              <div class="col-6">
-                <label for="cardExp" class="form-label vx-label">Expiry Date</label>
-                <input id="cardExp" type="text" class="form-control vx-input" value="09 / 29" placeholder="MM / YY">
-              </div>
-              <div class="col-6">
-                <label for="cardCvv" class="form-label vx-label">Security Code (CVV)</label>
-                <input id="cardCvv" type="text" class="form-control vx-input" value="•••" placeholder="123">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6. Billing Address -->
-        <div class="vx-checkout-card mb-4">
-          <div class="vx-card-head">
-            <div class="d-flex align-items-center gap-2">
-              <span class="vx-step-num">5</span>
-              <h2 class="h6 fw-bold mb-0">Billing Address</h2>
-            </div>
-            <i class="bi bi-receipt vx-text-accent"></i>
-          </div>
-
-          <div class="d-flex flex-column gap-3">
-            <label class="vx-option-card is-selected">
-              <input type="radio" name="billingAddr" class="form-check-input mt-0" checked>
-              <div>
-                <div class="fw-semibold text-white">Same as shipping address</div>
-                <div class="small vx-text-secondary">742 Evergreen Terrace, Suite 4B, San Francisco, CA 94107</div>
-              </div>
-            </label>
-
-            <label class="vx-option-card">
-              <input type="radio" name="billingAddr" class="form-check-input mt-0">
-              <div>
-                <div class="fw-semibold text-white">Use a different billing address</div>
-                <div class="small vx-text-secondary">Enter an alternate corporate or residential billing address</div>
-              </div>
-            </label>
-          </div>
-        </div>
-
-        <!-- Place Order Action -->
-        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
-          <a href="/product-list" class="btn-vx-ghost">
-            <i class="bi bi-arrow-left"></i> Continue Shopping
-          </a>
-          <button type="button" class="btn-vx-primary px-5 py-3">
-            <i class="bi bi-lock-fill"></i> Place Order &middot; $581.65
-          </button>
-        </div>
+    @if (!isLoggedIn()) {
+      <div class="vx-empty-state">
+        <div class="vx-empty-icon"><i class="bi bi-person-lock"></i></div>
+        <h2 class="h5 fw-bold mb-2">Sign in to complete checkout</h2>
+        <p class="vx-text-secondary small mx-auto mb-4" style="max-width: 400px;">
+          Please sign in to load your cart items and place your order.
+        </p>
+        <a routerLink="/login" class="btn-vx-primary">
+          <i class="bi bi-box-arrow-in-right"></i> Sign In
+        </a>
       </div>
-
-      <!-- RIGHT COLUMN: ORDER SUMMARY -->
-      <aside class="col-lg-5 col-xl-4">
-        <div class="vx-summary-card p-4">
-          <div class="d-flex align-items-center justify-content-between mb-3">
-            <h2 class="h5 fw-bold mb-0">Order Summary</h2>
-            <span class="vx-badge vx-badge-violet">3 Items</span>
-          </div>
-
-          <!-- Cart Items -->
-          <div class="d-flex flex-column gap-3 mb-4">
-            <div class="vx-sum-item">
-              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=200&q=80" alt="Aura Studio Pro ANC">
-              <div class="flex-grow-1 min-w-0">
-                <div class="fw-semibold text-white small text-truncate">Aura Studio Pro ANC</div>
-                <div class="vx-text-muted small">Obsidian Black &middot; Qty 1</div>
-              </div>
-              <div class="fw-semibold text-white small">$279.00</div>
-            </div>
-
-            <div class="vx-sum-item">
-              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=200&q=80" alt="Obsidian Minimal Chronograph">
-              <div class="flex-grow-1 min-w-0">
-                <div class="fw-semibold text-white small text-truncate">Obsidian Chronograph</div>
-                <div class="vx-text-muted small">40mm Leather &middot; Qty 1</div>
-              </div>
-              <div class="fw-semibold text-white small">$219.00</div>
-            </div>
-
-            <div class="vx-sum-item">
-              <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=200&q=80" alt="Nomad Transit Backpack">
-              <div class="flex-grow-1 min-w-0">
-                <div class="fw-semibold text-white small text-truncate">Nomad Transit Backpack</div>
-                <div class="vx-text-muted small">Graphite 24L &middot; Qty 1</div>
-              </div>
-              <div class="fw-semibold text-white small">$159.00</div>
-            </div>
-          </div>
-
-          <!-- Coupon Input -->
-          <div class="mb-3">
-            <label for="couponInput" class="form-label vx-label">Promo / Coupon Code</label>
-            <div class="input-group gap-2">
-              <input id="couponInput" type="text" class="form-control vx-input rounded-2" placeholder="Enter code" value="VELORIX20">
-              <button type="button" class="btn-vx-secondary px-3">Apply</button>
-            </div>
-            <div class="d-flex align-items-center gap-2 mt-2">
-              <span class="vx-badge vx-badge-cyan">
-                <i class="bi bi-tag-fill"></i> VELORIX20 applied (&minus;20%)
-              </span>
-            </div>
-          </div>
-
-          <hr class="vx-divider">
-
-          <!-- Totals -->
-          <div class="d-flex flex-column gap-2 small mb-3">
-            <div class="d-flex justify-content-between vx-text-secondary">
-              <span>Subtotal</span>
-              <span class="text-white">$657.00</span>
-            </div>
-            <div class="d-flex justify-content-between">
-              <span class="vx-text-secondary">Discount (VELORIX20)</span>
-              <span class="text-success fw-semibold">&minus;$131.40</span>
-            </div>
-            <div class="d-flex justify-content-between vx-text-secondary">
-              <span>Express Shipping</span>
-              <span class="text-white">$14.00</span>
-            </div>
-            <div class="d-flex justify-content-between vx-text-secondary">
-              <span>Estimated Tax (8%)</span>
-              <span class="text-white">$42.05</span>
-            </div>
-          </div>
-
-          <hr class="vx-divider">
-
-          <div class="d-flex align-items-baseline justify-content-between mb-4">
-            <span class="fw-bold text-white">Total Due</span>
-            <div class="text-end">
-              <div class="fs-4 fw-bold text-white">$581.65</div>
-              <div class="small vx-text-muted">USD incl. taxes</div>
-            </div>
-          </div>
-
-          <button type="button" class="btn-vx-primary w-100 py-3 mb-3">
-            <i class="bi bi-shield-check"></i> Confirm &amp; Pay Now
-          </button>
-
-          <div class="d-flex justify-content-center flex-wrap gap-3 small vx-text-muted pt-1">
-            <span><i class="bi bi-lock me-1 text-success"></i>SSL Secure</span>
-            <span><i class="bi bi-arrow-repeat me-1 vx-text-cyan"></i>30-Day Return</span>
-            <span><i class="bi bi-patch-check me-1 vx-text-accent"></i>Insured</span>
-          </div>
+    } @else {
+      <!-- Feedback Alerts -->
+      @if (errorMessage()) {
+        <div class="alert alert-danger d-flex align-items-center gap-2 mb-4" role="alert">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          <span>{{ errorMessage() }}</span>
         </div>
-      </aside>
-    </div>
+      }
+
+      @if (successMessage()) {
+        <div class="alert alert-success d-flex align-items-center gap-2 mb-4" role="alert">
+          <i class="bi bi-check-circle-fill"></i>
+          <span>{{ successMessage() }} Redirecting to My Orders&hellip;</span>
+        </div>
+      }
+
+      <div class="row g-4">
+        <!-- LEFT COLUMN: Delivery & Order Payload Form -->
+        <div class="col-lg-7 col-xl-8">
+          <form (ngSubmit)="onPlaceOrder()" #checkoutForm="ngForm">
+            <!-- 1. Delivery Address -->
+            <div class="vx-checkout-card mb-4">
+              <div class="vx-card-head">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="vx-step-num">1</span>
+                  <h2 class="h6 fw-bold mb-0">Delivery Address</h2>
+                </div>
+                <i class="bi bi-geo-alt vx-text-cyan"></i>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="deliveryAddress1" class="form-label vx-label">Delivery Address 1 *</label>
+                  <input
+                    id="deliveryAddress1"
+                    name="DeliveryAddress1"
+                    type="text"
+                    class="form-control vx-input"
+                    placeholder="House / Flat No., Building, Street"
+                    [(ngModel)]="orderObj.DeliveryAddress1"
+                    required
+                  >
+                </div>
+
+                <div class="col-12">
+                  <label for="deliveryAddress2" class="form-label vx-label">Delivery Address 2</label>
+                  <input
+                    id="deliveryAddress2"
+                    name="DeliveryAddress2"
+                    type="text"
+                    class="form-control vx-input"
+                    placeholder="Area, Colony, Sector (optional)"
+                    [(ngModel)]="orderObj.DeliveryAddress2"
+                  >
+                </div>
+
+                <div class="col-md-5">
+                  <label for="deliveryCity" class="form-label vx-label">City *</label>
+                  <input
+                    id="deliveryCity"
+                    name="DeliveryCity"
+                    type="text"
+                    class="form-control vx-input"
+                    placeholder="Enter city"
+                    [(ngModel)]="orderObj.DeliveryCity"
+                    required
+                  >
+                </div>
+
+                <div class="col-md-3">
+                  <label for="deliveryPinCode" class="form-label vx-label">Pin Code *</label>
+                  <input
+                    id="deliveryPinCode"
+                    name="DeliveryPinCode"
+                    type="text"
+                    class="form-control vx-input"
+                    placeholder="e.g. 411001"
+                    [(ngModel)]="orderObj.DeliveryPinCode"
+                    required
+                  >
+                </div>
+
+                <div class="col-md-4">
+                  <label for="deliveryLandMark" class="form-label vx-label">Landmark</label>
+                  <input
+                    id="deliveryLandMark"
+                    name="DeliveryLandMark"
+                    type="text"
+                    class="form-control vx-input"
+                    placeholder="Near landmark"
+                    [(ngModel)]="orderObj.DeliveryLandMark"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Order Details (No Payment Gateway — POC Fields Only) -->
+            <div class="vx-checkout-card mb-4">
+              <div class="vx-card-head">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="vx-step-num">2</span>
+                  <h2 class="h6 fw-bold mb-0">Order Details</h2>
+                </div>
+                <i class="bi bi-receipt vx-text-accent"></i>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="saleDate" class="form-label vx-label">Sale Date</label>
+                  <input
+                    id="saleDate"
+                    name="SaleDate"
+                    type="datetime-local"
+                    class="form-control vx-input"
+                    [(ngModel)]="orderObj.SaleDate"
+                  >
+                </div>
+
+                <div class="col-md-6">
+                  <label for="discount" class="form-label vx-label">Discount</label>
+                  <input
+                    id="discount"
+                    name="Discount"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    class="form-control vx-input"
+                    placeholder="0"
+                    [ngModel]="orderObj.Discount"
+                    (ngModelChange)="onDiscountChange($event)"
+                  >
+                </div>
+
+                <div class="col-12">
+                  <label for="paymentNaration" class="form-label vx-label">Payment Narration / Note</label>
+                  <textarea
+                    id="paymentNaration"
+                    name="PaymentNaration"
+                    rows="3"
+                    class="form-control vx-input"
+                    placeholder="Optional reference or order note (no online payment required for POC)"
+                    [(ngModel)]="orderObj.PaymentNaration"
+                  ></textarea>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="isCanceled"
+                      name="IsCanceled"
+                      [(ngModel)]="orderObj.IsCanceled"
+                    >
+                    <label class="form-check-label small vx-text-secondary" for="isCanceled">
+                      Mark order as canceled (<span class="vx-text-muted">IsCanceled</span>)
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+              <a routerLink="/home" class="btn-vx-ghost">
+                <i class="bi bi-arrow-left"></i> Back to Home
+              </a>
+              <button
+                type="submit"
+                class="btn-vx-primary px-5 py-3"
+                [disabled]="isSubmitting() || cartItems().length === 0"
+              >
+                @if (isSubmitting()) {
+                  <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                  Placing Order...
+                } @else {
+                  <i class="bi bi-bag-check"></i> Place Order
+                }
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RIGHT COLUMN: Minimal Invoice Summary (Sticky) -->
+        <aside class="col-lg-5 col-xl-4">
+          <div class="vx-summary-card p-4">
+            <div
+              class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom border-secondary border-opacity-25">
+              <h2 class="h5 fw-bold mb-0">Order Summary</h2>
+              <span class="vx-badge vx-badge-violet">{{ cartItems().length }} Items</span>
+            </div>
+
+            @if (loadingCart()) {
+              <div class="text-center py-4">
+                <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                <span class="small vx-text-secondary">Loading cart items...</span>
+              </div>
+            } @else {
+              <!-- Added Cart Items -->
+              <div class="vx-sum-list mb-3">
+                @for (item of cartItems(); track item.cartId) {
+                  <div class="vx-sum-item-card">
+                    <img [src]="item.productImageUrl" [alt]="item.productName" class="vx-sum-item-img">
+                    <div class="flex-grow-1 min-w-0">
+                      <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                        <span class="vx-badge vx-badge-violet">{{ item.categoryName }}</span>
+                      </div>
+                      <h3 class="vx-sum-item-title mb-0">{{ item.productName }}</h3>
+                      @if (item.productShortName) {
+                        <div class="small vx-text-muted text-truncate mb-1">{{ item.productShortName }}</div>
+                      }
+                      <div class="d-flex align-items-center justify-content-between gap-2 mt-1">
+                        <span class="vx-sum-qty">Qty: <strong>{{ item.quantity }}</strong></span>
+                        <span class="fw-bold text-white small">
+                          {{ item.quantity * item.productPrice | currency: 'INR' : 'symbol' : '1.2-2' }}
+                        </span>
+                      </div>
+                      <div class="vx-sum-date mt-1">
+                        <i class="bi bi-calendar3 me-1"></i>Added: {{ item.addedDate | date: 'MMM d, y' }}
+                      </div>
+                    </div>
+                  </div>
+                } @empty {
+                  <div class="text-center py-4">
+                    <i class="bi bi-cart-x fs-3 vx-text-muted d-block mb-2"></i>
+                    <p class="small vx-text-secondary mb-2">Your cart is empty.</p>
+                    <a routerLink="/home" class="small vx-text-accent fw-semibold">Browse products</a>
+                  </div>
+                }
+              </div>
+            }
+
+            <hr class="vx-divider">
+
+            <div class="d-flex flex-column gap-2 small mb-3">
+              <div class="d-flex justify-content-between vx-text-secondary">
+                <span>Sale ID</span>
+                <span class="text-white fw-medium">#{{ orderObj.SaleId }}</span>
+              </div>
+              <div class="d-flex justify-content-between vx-text-secondary">
+                <span>Customer ID</span>
+                <span class="text-white fw-medium">#{{ orderObj.CustId }}</span>
+              </div>
+              <div class="d-flex justify-content-between vx-text-secondary">
+                <span>Sale Date</span>
+                <span class="text-white">{{ orderObj.SaleDate | date: 'MMM d, y, h:mm a' }}</span>
+              </div>
+              <div class="d-flex justify-content-between vx-text-secondary">
+                <span>Items Subtotal ({{ totalUnits() }} units)</span>
+                <span class="text-white">{{ itemsSubtotal() | currency: 'INR' : 'symbol' : '1.2-2' }}</span>
+              </div>
+              <div class="d-flex justify-content-between vx-text-secondary">
+                <span>Discount</span>
+                <span class="text-success fw-semibold">&minus;{{ discountSignal() | currency: 'INR' : 'symbol' : '1.2-2' }}</span>
+              </div>
+            </div>
+
+            <hr class="vx-divider">
+
+            <div class="d-flex align-items-baseline justify-content-between mb-4">
+              <span class="fw-bold text-white">Total Invoice Amount</span>
+              <span class="fs-4 fw-bold text-white">{{ finalTotal() | currency: 'INR' : 'symbol' : '1.2-2' }}</span>
+            </div>
+
+            <div class="vx-poc-note mb-4">
+              <i class="bi bi-info-circle vx-text-cyan me-2"></i>
+              <span>This is a POC checkout. No online payment step is required.</span>
+            </div>
+
+            <button
+              type="button"
+              class="btn-vx-primary w-100 py-3"
+              [disabled]="isSubmitting() || cartItems().length === 0"
+              (click)="onPlaceOrder()"
+            >
+              @if (isSubmitting()) {
+                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                Confirming...
+              } @else {
+                <i class="bi bi-check2-circle"></i> Confirm Order
+              }
+            </button>
+          </div>
+        </aside>
+      </div>
+    }
   </div>
 </section>

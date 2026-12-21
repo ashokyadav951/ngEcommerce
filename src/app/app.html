@@ -1,10 +1,12 @@
 <div class="vx-shell d-flex flex-column min-vh-100">
   <!-- 1. Top Announcement Bar -->
   <div class="vx-announcement">
-    <div class="container d-flex flex-wrap align-items-center justify-content-center justify-content-md-between gap-2 py-2">
+    <div
+      class="container d-flex flex-wrap align-items-center justify-content-center justify-content-md-between gap-2 py-2">
       <div class="d-flex align-items-center gap-2 vx-ann-text">
         <span class="vx-dot-live" aria-hidden="true"></span>
-        <span>Free Express Shipping over <strong>$150</strong> &middot; Code <span class="vx-promo-code">VELORIX20</span></span>
+        <span>Free Express Shipping over <strong>$150</strong> &middot; Code <span
+            class="vx-promo-code">VELORIX20</span></span>
       </div>
       <div class="d-none d-md-flex align-items-center gap-3 vx-ann-text">
         <a href="/my-orders" class="vx-top-link"><i class="bi bi-truck me-1"></i>Track Order</a>
@@ -31,22 +33,16 @@
 
         <!-- Mobile Quick Actions + Toggler -->
         <div class="d-flex align-items-center gap-2 d-lg-none">
-          <a href="/checkout" class="vx-nav-icon position-relative" aria-label="Shopping cart">
+          <button type="button" class="vx-nav-icon position-relative" data-bs-toggle="offcanvas"
+            data-bs-target="#vxCartDrawer" aria-controls="vxCartDrawer" aria-label="Shopping cart">
             <i class="bi bi-cart3"></i>
-            <span class="vx-cart-badge">3</span>
-          </a>
+            <span class="vx-cart-badge">{{ cartList().length }}</span>
+          </button>
           <a href="/login" class="vx-nav-icon" aria-label="Account login">
             <i class="bi bi-person"></i>
           </a>
-          <button
-            class="vx-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#vxMainNavbar"
-            aria-controls="vxMainNavbar"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
+          <button class="vx-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#vxMainNavbar"
+            aria-controls="vxMainNavbar" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-list"></i>
           </button>
         </div>
@@ -118,15 +114,12 @@
           </ul>
 
           <!-- RIGHT: Search + Actions -->
-          <div class="vx-header-right d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 gap-lg-2 pb-3 pb-lg-0">
+          <div
+            class="vx-header-right d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 gap-lg-2 pb-3 pb-lg-0">
             <form class="vx-search-wrap" role="search">
               <i class="bi bi-search vx-search-icon" aria-hidden="true"></i>
-              <input
-                type="search"
-                class="form-control vx-search-input"
-                placeholder="Search products..."
-                aria-label="Search products"
-              >
+              <input type="search" class="form-control vx-search-input" placeholder="Search products..."
+                aria-label="Search products">
               <span class="vx-search-kbd d-none d-xl-inline-flex">⌘K</span>
             </form>
 
@@ -136,24 +129,63 @@
                 <i class="bi bi-heart"></i>
                 <span class="vx-dot-badge"></span>
               </a>
-              <a href="/checkout" class="vx-nav-icon position-relative" aria-label="Shopping Cart" title="Cart &amp; Checkout">
+              <button type="button" class="vx-nav-icon position-relative" data-bs-toggle="offcanvas"
+                data-bs-target="#vxCartDrawer" aria-controls="vxCartDrawer" aria-label="Shopping Cart"
+                title="Cart &amp; Checkout">
                 <i class="bi bi-cart3"></i>
-                <span class="vx-cart-badge">3</span>
-              </a>
-              <a href="/login" class="vx-account-btn">
+                <span class="vx-cart-badge">{{cartList().length}}</span>
+              </button>
+             
+              @if (loggedUserData) {
+              <!-- Logged-in User -->
+              <div class="vx-user-group">
+                <span class="vx-user-pill" title="Logged in user">
+                  <span class="vx-user-avatar" aria-hidden="true">
+                    <i class="bi bi-person-fill"></i>
+                  </span>
+                  <span class="vx-user-name">
+                    {{ loggedUserData.name }}
+                  </span>
+                </span>
+                <button type="button" class="vx-logoff-btn" aria-label="Logoff" title="Logoff" (click)="onLogOff()">
+                  <i class="bi bi-box-arrow-right"></i>
+                  <span>Logoff</span>
+                </button>
+              </div>
+              } @else {
+              <!-- Logged-out User -->
+              <a routerLink="/login" href="javascript:void(0)" class="vx-account-btn">
                 <i class="bi bi-person"></i>
                 <span>Sign In</span>
               </a>
+              }
             </div>
 
             <!-- Mobile Action Buttons -->
-            <div class="d-flex d-lg-none align-items-center gap-2 pt-1">
-              <a href="/product-list" class="btn-vx-secondary flex-fill py-2">
-                <i class="bi bi-heart"></i> Wishlist
-              </a>
-              <a href="/login" class="btn-vx-primary flex-fill py-2">
-                <i class="bi bi-person"></i> Sign In
-              </a>
+            <div class="d-flex flex-column d-lg-none gap-2 pt-1">
+              <div class="d-flex align-items-center gap-2">
+                <a href="/product-list" class="btn-vx-secondary flex-fill py-2">
+                  <i class="bi bi-heart"></i> Wishlist
+                </a>
+                <!-- Logged-out state -->
+                <a href="/login" class="btn-vx-primary flex-fill py-2">
+                  <i class="bi bi-person"></i> Sign In
+                </a>
+              </div>
+
+              <!-- Logged-in state (static UI) -->
+              <div class="vx-user-mobile d-flex align-items-center justify-content-between gap-2">
+                <span class="vx-user-pill flex-grow-1">
+                  <span class="vx-user-avatar" aria-hidden="true">
+                    <i class="bi bi-person-fill"></i>
+                  </span>
+                  <span class="vx-user-name">Arjun Mehta</span>
+                </span>
+                <button type="button" class="vx-logoff-btn">
+                  <i class="bi bi-box-arrow-right"></i>
+                  <span>Logoff</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -178,19 +210,16 @@
             </span>
             <h3 class="h4 fw-bold mb-1">Get 15% off your first drop</h3>
             <p class="vx-text-secondary mb-0 small">
-              Join 42,000+ collectors receiving early access to limited releases, curated edits, and private member offers.
+              Join 42,000+ collectors receiving early access to limited releases, curated edits, and private member
+              offers.
             </p>
           </div>
           <div class="col-lg-6">
             <form class="d-flex flex-column flex-sm-row gap-2">
               <div class="position-relative flex-grow-1">
                 <i class="bi bi-envelope vx-input-icon" aria-hidden="true"></i>
-                <input
-                  type="email"
-                  class="form-control vx-input vx-input-with-icon w-100"
-                  placeholder="Enter your email address"
-                  aria-label="Email address for newsletter"
-                >
+                <input type="email" class="form-control vx-input vx-input-with-icon w-100"
+                  placeholder="Enter your email address" aria-label="Email address for newsletter">
               </div>
               <button type="button" class="btn-vx-primary text-nowrap px-4">
                 Subscribe <i class="bi bi-arrow-right"></i>
@@ -216,7 +245,8 @@
             </span>
           </a>
           <p class="vx-text-secondary small pe-lg-4 mb-4">
-            A curated dark-mode destination for flagship audio, precision timepieces, modern apparel, and minimalist living essentials crafted for everyday excellence.
+            A curated dark-mode destination for flagship audio, precision timepieces, modern apparel, and minimalist
+            living essentials crafted for everyday excellence.
           </p>
           <div class="d-flex align-items-center gap-2">
             <a href="#top" class="vx-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
@@ -286,7 +316,8 @@
       </div>
 
       <!-- Bottom Copyright Bar -->
-      <div class="vx-footer-bottom d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 py-4">
+      <div
+        class="vx-footer-bottom d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 py-4">
         <p class="small vx-text-muted mb-0">
           &copy; 2026 VELORIX Inc. All rights reserved. Crafted for modern commerce.
         </p>
@@ -300,4 +331,76 @@
       </div>
     </div>
   </footer>
+
+  <!-- Right-Side Cart Drawer (Opens on click of navbar Cart count icon — Pure Bootstrap 5 UI, No Angular Logic) -->
+  <div class="offcanvas offcanvas-end vx-cart-drawer" tabindex="-1" id="vxCartDrawer"
+    aria-labelledby="vxCartDrawerLabel">
+    <div class="offcanvas-header vx-cart-drawer-header">
+      <div class="d-flex align-items-center gap-2">
+        <span class="vx-drawer-icon" aria-hidden="true">
+          <i class="bi bi-cart3"></i>
+        </span>
+        <div>
+          <h2 class="offcanvas-title h6 fw-bold mb-0" id="vxCartDrawerLabel">Added Items</h2>
+          <span class="small vx-text-secondary">{{cartList().length}} items in your cart</span>
+        </div>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <div class="offcanvas-body vx-cart-drawer-body">
+      @for (item of cartList(); track item.cartId) {
+        <div class="vx-drawer-item">
+          <img
+            [src]="item.productImageUrl"
+            [alt]="item.productName"
+            class="vx-drawer-item-img"
+          >
+          <div class="flex-grow-1 min-w-0">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+              <span class="vx-badge vx-badge-violet">{{ item.categoryName }}</span>
+            </div>
+            <h3 class="vx-drawer-item-title mb-0">{{ item.productName }}</h3>
+            @if (item.productShortName) {
+              <div class="small vx-text-muted text-truncate mb-2">{{ item.productShortName }}</div>
+            }
+            <div class="d-flex align-items-center justify-content-between gap-2 mt-2">
+              <span class="vx-drawer-step-val">Qty: {{ item.quantity }}</span>
+              <span class="fw-bold text-white">
+                {{ item.quantity * item.productPrice | currency: 'INR' : 'symbol' : '1.2-2' }}
+              </span>
+            </div>
+            <div class="vx-drawer-date mt-2">
+              <i class="bi bi-calendar3 me-1"></i>Added: {{ item.addedDate | date: 'MMM d, y' }}
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="text-center py-5">
+          <i class="bi bi-cart-x fs-1 vx-text-muted d-block mb-2"></i>
+          <div class="fw-semibold text-white mb-1">Your cart is empty</div>
+          <p class="small vx-text-secondary mb-0">Add products from the home page to see them here.</p>
+        </div>
+      }
+    </div>
+
+    <div class="vx-cart-drawer-footer">
+      <div class="d-flex align-items-center justify-content-between small vx-text-secondary mb-1">
+        <span>Total Items</span>
+        <span class="text-white fw-semibold">{{ cartList().length }} items ({{ cartTotalUnits() }} units)</span>
+      </div>
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <span class="vx-text-secondary small">Subtotal</span>
+        <span class="fs-5 fw-bold text-white">{{ cartSubtotal() | currency: 'INR' : 'symbol' : '1.2-2' }}</span>
+      </div>
+      <div class="d-flex flex-column gap-2">
+        <a href="/checkout" class="btn-vx-primary w-100 py-2">
+          <i class="bi bi-bag-check"></i> Go to Checkout
+        </a>
+        <button type="button" class="btn-vx-secondary w-100 py-2" data-bs-dismiss="offcanvas">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
 </div>

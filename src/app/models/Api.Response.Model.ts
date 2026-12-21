@@ -1,7 +1,7 @@
 export interface ApiResponseModel{
   message: string;
   result: boolean;
-  data: string;
+  data: any;
 }
 
 export interface ApiResponseModelData<T> {

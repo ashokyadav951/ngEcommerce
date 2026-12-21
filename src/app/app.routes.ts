@@ -10,7 +10,7 @@ export const routes: Routes = [
 
     {
         path: '',
-        redirectTo: 'Home',
+        redirectTo: 'home',
         pathMatch: 'full'
     },
     {

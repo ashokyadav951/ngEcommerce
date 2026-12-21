@@ -292,6 +292,67 @@
   box-shadow: 0 6px 18px rgba(139, 92, 246, 0.28);
 }
 
+.vx-empty-state {
+  display: flex;
+  min-height: 17rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0, rgba(139, 92, 246, 0.12), transparent 55%),
+    #12151D;
+  border: 1px dashed rgba(148, 163, 184, 0.3);
+  border-radius: 1.25rem;
+}
+
+.vx-empty-state-icon {
+  display: inline-flex;
+  width: 3.75rem;
+  height: 3.75rem;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  color: #C4B5FD;
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  border-radius: 1.1rem;
+  font-size: 1.5rem;
+}
+
+.vx-empty-state h3 {
+  margin-bottom: 0.5rem;
+  color: #F8FAFC;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.vx-empty-state p {
+  max-width: 28rem;
+  margin-bottom: 1.25rem;
+  color: #94A3B8;
+  line-height: 1.6;
+}
+
+.vx-empty-state-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  border-radius: 0.7rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vx-empty-state-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.28);
+}
+
 /* Filter Tabs */
 .vx-filter-tab {
   display: inline-flex;
@@ -395,6 +456,120 @@
 
 .vx-avatar-cyan {
   background: linear-gradient(135deg, #06B6D4, #3B82F6);
+}
+
+/* Add to Cart Quantity Modal */
+.vx-cart-modal {
+  background: #141822;
+  border: 1px solid #293244;
+  border-radius: 1.25rem;
+  color: #F8FAFC;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.vx-cart-modal-header {
+  padding: 1.2rem 1.4rem;
+  background: #12151D;
+  border-bottom: 1px solid #293244;
+}
+
+.vx-modal-icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #8B5CF6, #06B6D4);
+  flex-shrink: 0;
+}
+
+.vx-cart-modal-body {
+  padding: 1.4rem;
+}
+
+.vx-modal-product {
+  padding: 0.9rem;
+  background: #171B25;
+  border: 1px solid #293244;
+  border-radius: 0.95rem;
+}
+
+.vx-modal-img {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 0.75rem;
+  object-fit: cover;
+  background: #0B0D12;
+  border: 1px solid #293244;
+  flex-shrink: 0;
+}
+
+.vx-qty-control {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem;
+  background: #12151D;
+  border: 1px solid #293244;
+  border-radius: 0.75rem;
+  gap: 0.25rem;
+  align-self: flex-start;
+}
+
+.vx-qty-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: #1E2430;
+  color: #F8FAFC;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.vx-qty-btn:hover {
+  background: #8B5CF6;
+  color: #FFFFFF;
+}
+
+.vx-qty-input {
+  width: 3.4rem;
+  height: 2.25rem;
+  padding: 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #F8FAFC;
+  background: transparent;
+  border: 0;
+  box-shadow: none !important;
+  -moz-appearance: textfield;
+}
+
+.vx-qty-input::-webkit-outer-spin-button,
+.vx-qty-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.vx-modal-subtotal {
+  padding: 0.95rem 1.1rem;
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  border-radius: 0.85rem;
+}
+
+.vx-cart-modal-footer {
+  padding: 1rem 1.4rem;
+  background: #12151D;
+  border-top: 1px solid #293244;
+  gap: 0.5rem;
 }
 
 @media (max-width: 767.98px) {

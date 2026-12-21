@@ -4,281 +4,312 @@
     <div class="vx-page-header">
       <nav aria-label="Breadcrumb">
         <ol class="vx-breadcrumb">
-          <li><a href="/home">Home</a></li>
+          <li><a routerLink="/home">Home</a></li>
           <li class="vx-breadcrumb-sep"><i class="bi bi-chevron-right"></i></li>
-          <li><a href="/my-orders">My Orders</a></li>
+          <li><a routerLink="/my-orders">My Orders</a></li>
           <li class="vx-breadcrumb-sep"><i class="bi bi-chevron-right"></i></li>
-          <li class="active" aria-current="page">#VLX-2026-8492</li>
+          <li class="active" aria-current="page">
+            @if (saleId() > 0) {
+              #{{ saleId() }}
+            } @else {
+              Order Detail
+            }
+          </li>
         </ol>
       </nav>
 
       <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
         <div>
           <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-            <h1 class="h2 fw-bold mb-0">Order #VLX-2026-8492</h1>
-            <span class="vx-badge vx-badge-cyan px-3 py-2">
-              <i class="bi bi-truck"></i> Out for Delivery
-            </span>
+            <h1 class="h2 fw-bold mb-0">
+              @if (saleId() > 0) {
+                Order #{{ saleId() }}
+              } @else {
+                Order Details
+              }
+            </h1>
+            @if (order()?.isCanceled) {
+              <span class="vx-badge vx-badge-danger px-3 py-2">
+                <i class="bi bi-x-circle-fill"></i> Cancelled
+              </span>
+            } @else if (saleId() > 0) {
+              <span class="vx-badge vx-badge-success px-3 py-2">
+                <i class="bi bi-bag-check-fill"></i> Order Placed
+              </span>
+            }
           </div>
-          <p class="vx-text-secondary mb-0">
-            Placed on <strong class="text-white">December 18, 2026 at 2:14 PM</strong> &middot; Expected today by <strong class="vx-text-cyan">8:00 PM</strong>
-          </p>
+          @if (order()?.saleDate) {
+            <p class="vx-text-secondary mb-0">
+              Placed on <strong class="text-white">{{ order()?.saleDate | date: 'MMMM d, y \'at\' h:mm a' }}</strong>
+              &middot; Customer ID: <strong class="vx-text-cyan">#{{ order()?.custId }}</strong>
+            </p>
+          } @else {
+            <p class="vx-text-secondary mb-0">View ordered items, delivery address, and invoice summary.</p>
+          }
         </div>
 
         <div class="d-flex flex-wrap gap-2">
-          <a href="/my-orders" class="btn-vx-secondary">
+          <a routerLink="/my-orders" class="btn-vx-secondary">
             <i class="bi bi-arrow-left"></i> Back to Orders
           </a>
-          <button type="button" class="btn-vx-primary">
-            <i class="bi bi-download"></i> Download Invoice
-          </button>
+          @if (saleId() > 0) {
+            <button type="button" class="btn-vx-primary" (click)="printInvoice()">
+              <i class="bi bi-printer"></i> Print Invoice
+            </button>
+          }
         </div>
       </div>
     </div>
 
-    <!-- B. ORDER TRACKING TIMELINE -->
-    <div class="vx-detail-card p-4 mb-4">
-      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-4">
-        <div>
-          <h2 class="h5 fw-bold mb-1">Live Shipment Tracking</h2>
-          <p class="small vx-text-secondary mb-0">
-            Carrier: <strong class="text-white">FedEx Priority Air</strong> &middot; Tracking #: <span class="vx-text-cyan fw-semibold">FX-9841-2204-8812</span>
-          </p>
-        </div>
-        <span class="vx-badge vx-badge-violet align-self-start align-self-md-auto">
-          <i class="bi bi-broadcast"></i> Last updated 18 mins ago
-        </span>
+    @if (saleId() === 0) {
+      <div class="vx-empty-state">
+        <div class="vx-empty-icon"><i class="bi bi-receipt"></i></div>
+        <h2 class="h5 fw-bold mb-2">No order selected</h2>
+        <p class="vx-text-secondary small mx-auto mb-4" style="max-width: 400px;">
+          Open any order from My Orders to inspect its items, delivery address, and total invoice.
+        </p>
+        <a routerLink="/my-orders" class="btn-vx-primary">
+          <i class="bi bi-box-seam"></i> Go to My Orders
+        </a>
       </div>
-
-      <div class="vx-timeline">
-        <!-- 1. Completed -->
-        <div class="vx-tl-step is-done">
-          <div class="vx-tl-node"><i class="bi bi-check-lg"></i></div>
-          <div class="vx-tl-content">
-            <div class="vx-tl-title">Order Placed</div>
-            <div class="vx-tl-time">Dec 18 &middot; 2:14 PM</div>
+    } @else {
+      <!-- B. ORDER TRACKING TIMELINE -->
+      <div class="vx-detail-card p-4 mb-4">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-4">
+          <div>
+            <h2 class="h5 fw-bold mb-1">Order Status</h2>
+            <p class="small vx-text-secondary mb-0">
+              @if (order()?.isCanceled) {
+                This order has been marked as <strong class="text-danger">cancelled</strong>.
+              } @else {
+                Order <strong class="text-white">#{{ saleId() }}</strong> is confirmed and being prepared.
+              }
+            </p>
           </div>
+          <span class="vx-badge" [class.vx-badge-danger]="order()?.isCanceled" [class.vx-badge-violet]="!order()?.isCanceled">
+            <i class="bi" [class.bi-x-octagon]="order()?.isCanceled" [class.bi-clock-history]="!order()?.isCanceled"></i>
+            {{ order()?.isCanceled ? 'Cancelled' : 'Active Order' }}
+          </span>
         </div>
 
-        <!-- 2. Completed -->
-        <div class="vx-tl-step is-done">
-          <div class="vx-tl-node"><i class="bi bi-check-lg"></i></div>
-          <div class="vx-tl-content">
-            <div class="vx-tl-title">Confirmed</div>
-            <div class="vx-tl-time">Dec 18 &middot; 2:28 PM</div>
-          </div>
-        </div>
-
-        <!-- 3. Completed -->
-        <div class="vx-tl-step is-done">
-          <div class="vx-tl-node"><i class="bi bi-check-lg"></i></div>
-          <div class="vx-tl-content">
-            <div class="vx-tl-title">Packed</div>
-            <div class="vx-tl-time">Dec 18 &middot; 6:45 PM</div>
-          </div>
-        </div>
-
-        <!-- 4. Completed -->
-        <div class="vx-tl-step is-done">
-          <div class="vx-tl-node"><i class="bi bi-check-lg"></i></div>
-          <div class="vx-tl-content">
-            <div class="vx-tl-title">Shipped</div>
-            <div class="vx-tl-time">Dec 19 &middot; 4:10 AM</div>
-          </div>
-        </div>
-
-        <!-- 5. Current -->
-        <div class="vx-tl-step is-current">
-          <div class="vx-tl-node"><i class="bi bi-truck"></i></div>
-          <div class="vx-tl-content">
-            <div class="vx-tl-title">Out for Delivery</div>
-            <div class="vx-tl-time vx-text-cyan">Dec 19 &middot; 9:32 AM</div>
-          </div>
-        </div>
-
-        <!-- 6. Pending -->
-        <div class="vx-tl-step">
-          <div class="vx-tl-node"><i class="bi bi-house-check"></i></div>
-          <div class="vx-tl-content">
-            <div class="vx-tl-title">Delivered</div>
-            <div class="vx-tl-time">Expected today</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="row g-4">
-      <!-- LEFT COLUMN: Ordered Products + Shipping/Payment -->
-      <div class="col-lg-8">
-        <!-- C. ORDERED PRODUCTS -->
-        <div class="vx-detail-card p-4 mb-4">
-          <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom border-secondary border-opacity-25">
-            <h2 class="h5 fw-bold mb-0">Ordered Products</h2>
-            <span class="vx-badge vx-badge-violet">3 Items</span>
-          </div>
-
-          <div class="d-flex flex-column gap-3">
-            <!-- Item 1 -->
-            <div class="vx-item-row">
-              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=240&q=80" alt="Aura Studio Pro ANC Headphones">
-              <div class="flex-grow-1 min-w-0">
-                <div class="small vx-text-accent fw-semibold text-uppercase">Sony &middot; Electronics</div>
-                <h3 class="h6 fw-bold mb-1">Aura Studio Pro ANC Wireless Headphones</h3>
-                <div class="small vx-text-secondary d-flex flex-wrap gap-3">
-                  <span>Color: Obsidian Black</span>
-                  <span>SKU: SNY-ANC-901</span>
-                  <span>Qty: <strong class="text-white">1</strong></span>
-                </div>
-              </div>
-              <div class="text-md-end">
-                <div class="fw-bold text-white">$279.00</div>
-                <div class="small vx-text-muted text-decoration-line-through">$399.00</div>
-              </div>
-            </div>
-
-            <!-- Item 2 -->
-            <div class="vx-item-row">
-              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=240&q=80" alt="Obsidian Minimal Sapphire Chronograph">
-              <div class="flex-grow-1 min-w-0">
-                <div class="small vx-text-cyan fw-semibold text-uppercase">Nordgreen &middot; Watches</div>
-                <h3 class="h6 fw-bold mb-1">Obsidian Minimal Sapphire Chronograph</h3>
-                <div class="small vx-text-secondary d-flex flex-wrap gap-3">
-                  <span>Case: 40mm Matte</span>
-                  <span>SKU: NRG-CHR-404</span>
-                  <span>Qty: <strong class="text-white">1</strong></span>
-                </div>
-              </div>
-              <div class="text-md-end">
-                <div class="fw-bold text-white">$219.00</div>
-                <div class="small vx-text-muted text-decoration-line-through">$280.00</div>
-              </div>
-            </div>
-
-            <!-- Item 3 -->
-            <div class="vx-item-row border-0 pb-0">
-              <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=240&q=80" alt="Nomad Weatherproof Transit Backpack">
-              <div class="flex-grow-1 min-w-0">
-                <div class="small vx-text-accent fw-semibold text-uppercase">Bellroy &middot; Accessories</div>
-                <h3 class="h6 fw-bold mb-1">Nomad Weatherproof Transit Backpack 24L</h3>
-                <div class="small vx-text-secondary d-flex flex-wrap gap-3">
-                  <span>Finish: Graphite</span>
-                  <span>SKU: BLR-TRN-024</span>
-                  <span>Qty: <strong class="text-white">1</strong></span>
-                </div>
-              </div>
-              <div class="text-md-end">
-                <div class="fw-bold text-white">$159.00</div>
-                <div class="small vx-text-muted text-decoration-line-through">$199.00</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- D & E: SHIPPING + PAYMENT INFORMATION -->
-        <div class="row g-4">
-          <div class="col-md-6">
-            <div class="vx-detail-card p-4 h-100">
-              <div class="d-flex align-items-center gap-2 mb-3">
-                <span class="vx-info-icon"><i class="bi bi-geo-alt"></i></span>
-                <h2 class="h6 fw-bold mb-0">Shipping Information</h2>
-              </div>
-              <div class="fw-semibold text-white mb-1">Arjun Mehta</div>
-              <p class="small vx-text-secondary mb-3">
-                742 Evergreen Terrace, Suite 4B<br>
-                San Francisco, CA 94107<br>
-                United States
-              </p>
-              <div class="d-flex flex-column gap-2 small vx-text-secondary pt-2 border-top border-secondary border-opacity-25">
-                <div><i class="bi bi-telephone me-2 vx-text-cyan"></i>+1 (415) 555-0182</div>
-                <div><i class="bi bi-envelope me-2 vx-text-accent"></i>arjun.mehta&#64;example.com</div>
-              </div>
+        <div class="vx-timeline">
+          <div class="vx-tl-step is-done">
+            <div class="vx-tl-node"><i class="bi bi-check-lg"></i></div>
+            <div class="vx-tl-content">
+              <div class="vx-tl-title">Order Placed</div>
+              <div class="vx-tl-time">{{ order()?.saleDate ? (order()?.saleDate | date: 'MMM d, h:mm a') : 'Recorded' }}</div>
             </div>
           </div>
 
-          <div class="col-md-6">
-            <div class="vx-detail-card p-4 h-100">
-              <div class="d-flex align-items-center gap-2 mb-3">
-                <span class="vx-info-icon vx-info-cyan"><i class="bi bi-credit-card"></i></span>
-                <h2 class="h6 fw-bold mb-0">Payment Information</h2>
-              </div>
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <div>
-                  <div class="fw-semibold text-white">Visa ending in 4242</div>
-                  <div class="small vx-text-muted">Exp. 09/2029</div>
-                </div>
-                <span class="vx-badge vx-badge-success"><i class="bi bi-check-circle-fill"></i> Paid</span>
-              </div>
-              <div class="d-flex flex-column gap-2 small vx-text-secondary pt-2 border-top border-secondary border-opacity-25">
-                <div class="d-flex justify-content-between">
-                  <span>Transaction ID</span>
-                  <span class="text-white fw-medium">TXN-8842-VLX-9931</span>
-                </div>
-                <div class="d-flex justify-content-between">
-                  <span>Billing Date</span>
-                  <span class="text-white">Dec 18, 2026</span>
-                </div>
-              </div>
+          <div class="vx-tl-step" [class.is-current]="!order()?.isCanceled" [class.is-done]="order()?.isCanceled">
+            <div class="vx-tl-node">
+              <i class="bi" [class.bi-check-lg]="order()?.isCanceled" [class.bi-clipboard-check]="!order()?.isCanceled"></i>
+            </div>
+            <div class="vx-tl-content">
+              <div class="vx-tl-title">{{ order()?.isCanceled ? 'Cancelled' : 'Confirmed' }}</div>
+              <div class="vx-tl-time">{{ order()?.isCanceled ? 'Order stopped' : 'In review' }}</div>
+            </div>
+          </div>
+
+          <div class="vx-tl-step">
+            <div class="vx-tl-node"><i class="bi bi-box-seam"></i></div>
+            <div class="vx-tl-content">
+              <div class="vx-tl-title">Packed</div>
+              <div class="vx-tl-time">Pending</div>
+            </div>
+          </div>
+
+          <div class="vx-tl-step">
+            <div class="vx-tl-node"><i class="bi bi-truck"></i></div>
+            <div class="vx-tl-content">
+              <div class="vx-tl-title">Shipped</div>
+              <div class="vx-tl-time">Pending</div>
+            </div>
+          </div>
+
+          <div class="vx-tl-step">
+            <div class="vx-tl-node"><i class="bi bi-geo-alt"></i></div>
+            <div class="vx-tl-content">
+              <div class="vx-tl-title">Out for Delivery</div>
+              <div class="vx-tl-time">Pending</div>
+            </div>
+          </div>
+
+          <div class="vx-tl-step">
+            <div class="vx-tl-node"><i class="bi bi-house-check"></i></div>
+            <div class="vx-tl-content">
+              <div class="vx-tl-title">Delivered</div>
+              <div class="vx-tl-time">Pending</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- RIGHT COLUMN: F. PRICE SUMMARY & HELP -->
-      <aside class="col-lg-4">
-        <div class="vx-detail-card p-4 mb-4">
-          <h2 class="h5 fw-bold mb-3 pb-3 border-bottom border-secondary border-opacity-25">Price Summary</h2>
+      <div class="row g-4">
+        <!-- LEFT COLUMN: Ordered Products + Shipping/Order Info -->
+        <div class="col-lg-8">
+          <!-- C. ORDERED PRODUCTS -->
+          <div class="vx-detail-card p-4 mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom border-secondary border-opacity-25">
+              <h2 class="h5 fw-bold mb-0">Ordered Products</h2>
+              <span class="vx-badge vx-badge-violet">{{ saleItems().length }} Items</span>
+            </div>
 
-          <div class="d-flex flex-column gap-2 small mb-3">
-            <div class="d-flex justify-content-between vx-text-secondary">
-              <span>Subtotal (3 items)</span>
-              <span class="text-white">$657.00</span>
-            </div>
-            <div class="d-flex justify-content-between">
-              <span class="vx-text-secondary">Discount (VELORIX20)</span>
-              <span class="text-success fw-semibold">&minus;$131.40</span>
-            </div>
-            <div class="d-flex justify-content-between vx-text-secondary">
-              <span>Express Shipping</span>
-              <span class="text-white">$14.00</span>
-            </div>
-            <div class="d-flex justify-content-between vx-text-secondary">
-              <span>Estimated Tax (8%)</span>
-              <span class="text-white">$42.05</span>
-            </div>
+            @if (loading()) {
+              <div class="text-center py-4">
+                <div class="spinner-border text-primary mb-2" role="status">
+                  <span class="visually-hidden">Loading items...</span>
+                </div>
+                <p class="small vx-text-secondary mb-0">Loading order items...</p>
+              </div>
+            } @else if (errorMessage()) {
+              <div class="text-center py-4">
+                <p class="small text-danger mb-3">{{ errorMessage() }}</p>
+                <button type="button" class="btn-vx-secondary py-2 px-3 small" (click)="loadSaleDetails()">
+                  <i class="bi bi-arrow-clockwise"></i> Retry
+                </button>
+              </div>
+            } @else {
+              <div class="d-flex flex-column gap-3">
+                @for (item of saleItems(); track item.saleItemId) {
+                  <div class="vx-item-row" [class.border-0]="$last" [class.pb-0]="$last">
+                    <img [src]="item.productImageUrl" [alt]="item.productName" loading="lazy">
+                    <div class="flex-grow-1 min-w-0">
+                      <div class="small vx-text-accent fw-semibold text-uppercase">{{ item.categoryName }}</div>
+                      <h3 class="h6 fw-bold mb-1">{{ item.productName }}</h3>
+                      <div class="small vx-text-secondary d-flex flex-wrap gap-3">
+                        @if (item.productShortName) {
+                          <span>{{ item.productShortName }}</span>
+                        }
+                        <span>Product ID: #{{ item.productId }}</span>
+                        <span>Item ID: #{{ item.saleItemId }}</span>
+                        <span>Qty: <strong class="text-white">{{ item.quantity }}</strong></span>
+                      </div>
+                    </div>
+                    <div class="text-md-end">
+                      <div class="fw-bold text-white">
+                        {{ item.productPrice * item.quantity | currency: 'INR' : 'symbol' : '1.2-2' }}
+                      </div>
+                      <div class="small vx-text-muted">
+                        {{ item.productPrice | currency: 'INR' : 'symbol' : '1.2-2' }} &times; {{ item.quantity }}
+                      </div>
+                    </div>
+                  </div>
+                } @empty {
+                  <div class="text-center py-4">
+                    <p class="small vx-text-secondary mb-0">No line items returned for this order.</p>
+                  </div>
+                }
+              </div>
+            }
           </div>
 
-          <hr class="vx-divider">
+          <!-- D & E: SHIPPING + ORDER INFO -->
+          @if (order(); as ord) {
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="vx-detail-card p-4 h-100">
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="vx-info-icon"><i class="bi bi-geo-alt"></i></span>
+                    <h2 class="h6 fw-bold mb-0">Delivery Address</h2>
+                  </div>
+                  <p class="small vx-text-secondary mb-0">
+                    @if (ord.deliveryAddress1) {
+                      <span class="d-block text-white fw-medium">{{ ord.deliveryAddress1 }}</span>
+                    }
+                    @if (ord.deliveryAddress2) {
+                      <span class="d-block">{{ ord.deliveryAddress2 }}</span>
+                    }
+                    @if (ord.deliveryLandMark) {
+                      <span class="d-block">Landmark: {{ ord.deliveryLandMark }}</span>
+                    }
+                    <span class="d-block mt-1">
+                      {{ ord.deliveryCity }}@if (ord.deliveryPinCode) { &ndash; {{ ord.deliveryPinCode }} }
+                    </span>
+                  </p>
+                </div>
+              </div>
 
-          <div class="d-flex align-items-baseline justify-content-between mb-4">
-            <span class="fw-bold text-white">Final Total</span>
-            <div class="text-end">
-              <div class="fs-4 fw-bold text-white">$581.65</div>
-              <div class="small text-success">You saved $131.40</div>
+              <div class="col-md-6">
+                <div class="vx-detail-card p-4 h-100">
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="vx-info-icon vx-info-cyan"><i class="bi bi-receipt"></i></span>
+                    <h2 class="h6 fw-bold mb-0">Order &amp; Narration</h2>
+                  </div>
+                  <div class="d-flex flex-column gap-2 small vx-text-secondary">
+                    <div class="d-flex justify-content-between">
+                      <span>Sale ID</span>
+                      <span class="text-white fw-medium">#{{ ord.saleId }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                      <span>Customer ID</span>
+                      <span class="text-white fw-medium">#{{ ord.custId }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                      <span>Status</span>
+                      @if (ord.isCanceled) {
+                        <span class="vx-badge vx-badge-danger">Cancelled</span>
+                      } @else {
+                        <span class="vx-badge vx-badge-success">Active</span>
+                      }
+                    </div>
+                    <div class="pt-2 mt-1 border-top border-secondary border-opacity-25">
+                      <span class="d-block vx-text-muted mb-1">Payment Narration</span>
+                      <span class="text-white">{{ ord.paymentNaration || 'No narration note' }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-
-          <button type="button" class="btn-vx-secondary w-100 mb-2">
-            <i class="bi bi-file-earmark-arrow-down"></i> Download PDF Receipt
-          </button>
-          <a href="/product-list" class="btn-vx-ghost w-100">
-            <i class="bi bi-arrow-repeat"></i> Buy Items Again
-          </a>
+          }
         </div>
 
-        <!-- Concierge Help Card -->
-        <div class="vx-help-card p-4">
-          <div class="d-flex align-items-center gap-2 mb-2">
-            <i class="bi bi-headset vx-text-cyan fs-5"></i>
-            <h3 class="h6 fw-bold mb-0">Need help with this order?</h3>
+        <!-- RIGHT COLUMN: F. PRICE SUMMARY -->
+        <aside class="col-lg-4">
+          <div class="vx-detail-card p-4 mb-4">
+            <h2 class="h5 fw-bold mb-3 pb-3 border-bottom border-secondary border-opacity-25">Price Summary</h2>
+
+            <div class="d-flex flex-column gap-2 small mb-3">
+              <div class="d-flex justify-content-between vx-text-secondary">
+                <span>Items Subtotal ({{ totalUnits() }} units)</span>
+                <span class="text-white">{{ itemsSubtotal() | currency: 'INR' : 'symbol' : '1.2-2' }}</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span class="vx-text-secondary">Discount</span>
+                <span class="text-success fw-semibold">&minus;{{ discountAmount() | currency: 'INR' : 'symbol' : '1.2-2' }}</span>
+              </div>
+            </div>
+
+            <hr class="vx-divider">
+
+            <div class="d-flex align-items-baseline justify-content-between mb-4">
+              <span class="fw-bold text-white">Total Invoice Amount</span>
+              <span class="fs-4 fw-bold text-white">{{ finalTotal() | currency: 'INR' : 'symbol' : '1.2-2' }}</span>
+            </div>
+
+            <button type="button" class="btn-vx-secondary w-100 mb-2" (click)="printInvoice()">
+              <i class="bi bi-printer"></i> Print Receipt
+            </button>
+            <a routerLink="/my-orders" class="btn-vx-ghost w-100">
+              <i class="bi bi-arrow-left"></i> Back to My Orders
+            </a>
           </div>
-          <p class="small vx-text-secondary mb-3">
-            Our 24/7 concierge team can assist with delivery instructions, exchanges, or warranty questions.
-          </p>
-          <button type="button" class="btn-vx-primary w-100">
-            <i class="bi bi-chat-dots"></i> Contact Support
-          </button>
-        </div>
-      </aside>
-    </div>
+
+          <!-- Help Card -->
+          <div class="vx-help-card p-4">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-headset vx-text-cyan fs-5"></i>
+              <h3 class="h6 fw-bold mb-0">Need help with this order?</h3>
+            </div>
+            <p class="small vx-text-secondary mb-3">
+              Reference Order <strong>#{{ saleId() }}</strong> when contacting our support team for updates or questions.
+            </p>
+            <a routerLink="/home" class="btn-vx-primary w-100">
+              <i class="bi bi-bag"></i> Continue Shopping
+            </a>
+          </div>
+        </aside>
+      </div>
+    }
   </div>
 </section>

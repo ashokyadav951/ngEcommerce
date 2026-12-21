@@ -172,13 +172,15 @@
 
     <!-- Static Category Tabs (ready for your Angular logic) -->
     <div class="vx-cat-tabs mb-4" role="tablist" aria-label="Product categories">
-      <button type="button" class="vx-cat-tab-btn active" role="tab" aria-selected="true">
+      <button type="button" class="vx-cat-tab-btn" (click)="getAllProducts()"
+        [ngClass]="selectedCatId == 0 ?'active':''" role="tab" aria-selected="true">
         <i class="bi bi-grid-fill"></i>
         <span>All Products</span>
       </button>
 
       @for (item of categoryList$ | async; track $index) {
-      <button type="button" class="vx-cat-tab-btn" role="tab" aria-selected="false">
+      <button type="button" [ngClass]="selectedCatId == item.categoryId?'active':''"
+        (click)="filterProductByCatID(item.categoryId)" class="vx-cat-tab-btn" role="tab" aria-selected="false">
         @if(item.categoryName == 'Fruits and vegetables' ){
         <i class="bi bi-basket2"></i>
         }
@@ -217,12 +219,13 @@
         }
         @else {
         <i class="bi bi-tag"></i>
-        }
 
+        }
         <span>{{item.categoryName}}</span>
       </button>
 
       }
+
 
 
 
@@ -280,7 +283,8 @@
               <span class="vx-price-current">{{item.productPrice}}</span>
               <span class="vx-price-original">$399.00</span>
             </div>
-            <button type="button" class="btn-vx-cart">
+            <button (click)="onAddToCart(item)" type="button" class="btn-vx-cart" data-bs-toggle="modal"
+              data-bs-target="#vxAddToCartModal">
               <i class="bi bi-cart-plus"></i> Add to Cart
             </button>
           </div>
@@ -289,8 +293,21 @@
 
 
 
+      } @empty {
+      <div class="col-12">
+        <section class="vx-empty-state" role="status">
+          <span class="vx-empty-state-icon" aria-hidden="true">
+            <i class="bi bi-search"></i>
+          </span>
+          <h3>No products found</h3>
+          <p>There are no products in this category right now. Try another category or browse all products.</p>
+          <button type="button" class="vx-empty-state-action" (click)="getAllProducts()">
+            <i class="bi bi-grid"></i>
+            Browse all products
+          </button>
+        </section>
+      </div>
       }
-
 
     </div>
   </div>
@@ -385,7 +402,7 @@
               <span class="vx-price-current">$189.00</span>
               <span class="vx-price-original">$249.00</span>
             </div>
-            <button type="button" class="btn-vx-cart">
+            <button type="button" class="btn-vx-cart" data-bs-toggle="modal" data-bs-target="#vxAddToCartModal">
               <i class="bi bi-cart-plus"></i> Add to Cart
             </button>
           </div>
@@ -420,7 +437,7 @@
               <span class="vx-price-current">$159.00</span>
               <span class="vx-price-original">$199.00</span>
             </div>
-            <button type="button" class="btn-vx-cart">
+            <button type="button" class="btn-vx-cart" data-bs-toggle="modal" data-bs-target="#vxAddToCartModal">
               <i class="bi bi-cart-plus"></i> Add to Cart
             </button>
           </div>
@@ -455,7 +472,7 @@
               <span class="vx-price-current">$124.00</span>
               <span class="vx-price-original">$165.00</span>
             </div>
-            <button type="button" class="btn-vx-cart">
+            <button type="button" class="btn-vx-cart" data-bs-toggle="modal" data-bs-target="#vxAddToCartModal">
               <i class="bi bi-cart-plus"></i> Add to Cart
             </button>
           </div>
@@ -490,7 +507,7 @@
               <span class="vx-price-current">$245.00</span>
               <span class="vx-price-original">$299.00</span>
             </div>
-            <button type="button" class="btn-vx-cart">
+            <button type="button" class="btn-vx-cart" data-bs-toggle="modal" data-bs-target="#vxAddToCartModal">
               <i class="bi bi-cart-plus"></i> Add to Cart
             </button>
           </div>
@@ -637,3 +654,76 @@
     </div>
   </div>
 </section>
+
+<!-- ADD TO CART QUANTITY MODAL (Pure Bootstrap 5 UI — No Angular Logic) -->
+<div class="modal fade" id="vxAddToCartModal" tabindex="-1" aria-labelledby="vxAddToCartModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content vx-cart-modal">
+      <div class="modal-header vx-cart-modal-header">
+        <div class="d-flex align-items-center gap-2">
+          <span class="vx-modal-icon" aria-hidden="true">
+            <i class="bi bi-cart-plus"></i>
+          </span>
+          <div>
+            <h2 class="modal-title h6 fw-bold mb-0" id="vxAddToCartModalLabel">Add to Cart</h2>
+            <p class="small vx-text-secondary mb-0">Select quantity before adding to your bag</p>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body vx-cart-modal-body">
+        <!-- Product Preview -->
+        <div class="vx-modal-product d-flex align-items-center gap-3 mb-4">
+          <img [src]="selectedProductData?.productImageUrl"
+            alt="Selected product preview" class="vx-modal-img">
+          <div class="flex-grow-1 min-w-0">
+            <div class="small vx-text-accent text-uppercase fw-semibold mb-1">Electronics</div>
+            <h3 class="h6 fw-bold text-white mb-1 text-truncate">{{selectedProductData?.productName}}</h3>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="fw-bold text-white">${{selectedProductData?.productPrice}}</span>
+              <span class="small vx-text-muted text-decoration-line-through">$399.00</span>
+              <span class="vx-badge vx-badge-success">In Stock</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quantity Selector -->
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
+          <div>
+            <label for="vxModalQty" class="form-label vx-label mb-0 fw-semibold text-white">Quantity</label>
+            <div class="small vx-text-muted">Max 10 units per order</div>
+          </div>
+          <div class="vx-qty-control" role="group" aria-label="Quantity selector">
+            <button type="button" (click)="cartObject.quantity  = cartObject.quantity - 1" class="vx-qty-btn" aria-label="Decrease quantity">
+              <i class="bi bi-dash-lg"></i>
+            </button>
+            <input id="vxModalQty" [(ngModel)]="cartObject.quantity" type="number" class="form-control vx-qty-input" value="1" min="1" max="10"
+              aria-label="Product quantity">
+            <button type="button" (click)="cartObject.quantity = cartObject.quantity + 1" class="vx-qty-btn" aria-label="Increase quantity">
+              <i class="bi bi-plus-lg"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Subtotal Box -->
+        <div class="vx-modal-subtotal d-flex align-items-center justify-content-between">
+          <div>
+            <div class="small vx-text-secondary">Estimated Subtotal</div>
+            <div class="small vx-text-muted">Tax &amp; shipping calculated at checkout</div>
+          </div>
+          <div class="fs-5 fw-bold text-white">${{cartObject.quantity * selectedProductData?.productPrice}}</div>
+        </div>
+      </div>
+
+      <div class="modal-footer vx-cart-modal-footer">
+        <button type="button" class="btn-vx-secondary px-4" data-bs-dismiss="modal">
+          Cancel
+        </button>
+        <button type="button" (click)="saveCardData()" class="btn-vx-primary flex-grow-1 flex-sm-grow-0 px-4">
+          <i class="bi bi-bag-check"></i> Confirm Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
